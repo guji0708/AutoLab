@@ -5,7 +5,7 @@
  *   - PyRandom: CPython 3.12 random.Random(seed) 的 MT19937 + init_by_array
  *     + genrand_res53 + gauss（Box-Muller 缓存），因此同种子逐 epoch 同值；
  *   - SimJob / DiagnosisEngine / Playbook / runSupervisor: 事故注入、13 条
- *     规则、处置手册、升级边界、卡时台账全部与 Python 引擎一致；
+ *     规则、处置手册、升级边界、预算台账全部与 Python 引擎一致；
  *   - 用 submission/tools/verify_console_parity.py 做 Python 金标准逐 epoch 对拍。
  */
 (function (global) {
@@ -154,7 +154,7 @@
     dataloader_stall: { label: "数据管道停滞", family: "system", severity: "warn", recipe: "num_workers×2 解除 IO 瓶颈" },
     checkpoint_corrupt: { label: "检查点损坏", family: "system", severity: "critical", recipe: "跳过损坏快照，回滚到更早完好检查点" },
     stream_silence: { label: "指标流静默（作业假死）", family: "system", severity: "critical", recipe: "心跳超时 → 强制杀掉并恢复作业" },
-    budget_risk: { label: "卡时预算告急", family: "budget", severity: "warn", recipe: "升级 HITL：向人类确认是否继续" },
+    budget_risk: { label: "算力预算告急", family: "budget", severity: "warn", recipe: "升级 HITL：向人类确认是否继续" },
     val_loss_spike: { label: "验证损失突增（规则层未分类的未知异常）", family: "progress", severity: "warn", recipe: "规则层未收录：升级 LLM 诊断医生会诊，处方经实战后沉淀为技能卡" }
   };
   function severityOf(a) { return (ANOMALIES[a] || {}).severity || "warn"; }
@@ -709,7 +709,7 @@
       return [mk("rollback", { epoch: Math.max(0, lg - 1) }, "跳过损坏快照，回滚到更早完好检查点")];
     }
     if (a === "budget_risk") {
-      return [mk("hitl", { question: "卡时预算投影将超限，是否继续？" }, "预算护栏触发，升级人类决策")];
+      return [mk("hitl", { question: "算力预算投影将超限，是否继续？" }, "预算护栏触发，升级人类决策")];
     }
     var learned = self.learned[a];
     if (learned && learned.kind) {
@@ -726,7 +726,7 @@
     };
   };
 
-  // ------------------------------------------------------------------ 卡时台账（内存版）
+  // ------------------------------------------------------------------ 预算台账（内存版）
   function Ledger(totalBudget, used) {
     this.total_budget = totalBudget === undefined ? 70.0 : totalBudget;
     this.safety = 0.9;
@@ -737,9 +737,9 @@
   Ledger.prototype.authorize = function (spec) {
     var remaining = this.remaining();
     var safe_cap = remaining * this.safety;
-    if (spec.budget_card_hours <= 0) return [false, "实验预算非法：" + spec.budget_card_hours + " 卡时"];
+    if (spec.budget_card_hours <= 0) return [false, "实验预算非法：" + spec.budget_card_hours + " h"];
     if (spec.budget_card_hours > remaining) {
-      return [false, "实验预算 " + spec.budget_card_hours.toFixed(2) + "h 超过剩余卡时 " + remaining.toFixed(2) +
+      return [false, "实验预算 " + spec.budget_card_hours.toFixed(2) + "h 超过剩余算力预算 " + remaining.toFixed(2) +
         "h（总预算 " + this.total_budget.toFixed(0) + "h，已用 " + this.used.toFixed(2) + "h）"];
     }
     if (spec.budget_card_hours > safe_cap) {
@@ -931,7 +931,7 @@
         var d = {
           ts: job.clock, epoch: null, rule_id: "R300", anomaly: "budget_risk", severity: "warning",
           evidence: { used_h: pyRound(used, 3), projected_h: pyRound(projected, 3), budget_h: spec.budget_card_hours },
-          recommendation: "卡时投影超限，升级 HITL"
+          recommendation: "算力预算投影超限，升级 HITL"
         };
         handle(d, {});
       }

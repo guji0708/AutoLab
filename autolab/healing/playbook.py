@@ -121,7 +121,7 @@ class Playbook:
                        "跳过损坏快照，回滚到更早完好检查点")]
 
         if a == "budget_risk":
-            return [mk("hitl", {"question": "卡时预算投影将超限，是否继续？"},
+            return [mk("hitl", {"question": "算力预算投影将超限，是否继续？"},
                        "预算护栏触发，升级人类决策")]
 
         # 未知异常：先查技能库里有没有 LLM 会诊沉淀的处方（下次免 LLM）；没有才升级会诊

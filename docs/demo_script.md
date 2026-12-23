@@ -12,9 +12,9 @@
 ## 镜 1｜一句目标（0:15–0:45）
 
 - **画面**：IM 输入框（飞书/微信均可，暂可用终端代替）输入：
-  `把 ResNet18 在 CIFAR-10 上调到 val_acc≥94%，预算 2 卡时`
+  `把 ResNet18 在 CIFAR-10 上调到 val_acc≥94%，预算 2 h`
 - **画面切换**：首席科学家 Agent 输出 ExperimentSpec（模型/数据/epochs/目标/
-  卡时预算表格），人类点「批准」（HITL 节点高亮）。
+  算力预算表格），人类点「批准」（HITL 节点高亮）。
 - **素材来源**：`scripts/run_engine_demo.py` 的 fixtures 会话段 +
   引擎日志 `[wf] session '方案批准' opening backend session`。
 
@@ -23,7 +23,7 @@
 - **画面**：五 Agent 头像连线图（静态图即可）+ 事件流滚动：
   代码生成 → 沙箱干跑 → 提交执行 → 指标流。
 - **台词**：算法工程师生成 torch_npu 训练代码；实验员拿到台账授权
-  （`authorize → ok, 预计 0.25 卡时`）才开工——昇腾卡时是一等公民。
+  （`authorize → ok, 预计 0.25 h`）才开工——算力预算是一等公民。
 - **素材来源**：`autolab/swarm/pipeline.py` 引擎日志；台账命令
   `python -m autolab.budget.ledger --show`（读 `runs/ledger.jsonl`）。
 
@@ -39,7 +39,7 @@
 
 ## 镜 4｜收工与复利（2:10–2:40）
 
-- **画面**：RunReport 摘要（val_acc 94.4%，卡时 0.247h，台账剩余）；
+- **画面**：RunReport 摘要（val_acc 94.4%，预算 0.247h，台账剩余）；
   切技能卡文件 `skills/hub/autolab-heal-loss_explosion/SKILL.md`
   （version=2，stats: 观测 2 次、成功率 100%、provenance 带真实 run_id）。
 - **台词**：「这次事故的经验已蒸馏成 Swarm Skill——下次同类事故，
@@ -49,7 +49,7 @@
 
 - **画面**：README 的「一个协议，两种后端」架构图（`autolab/README.md`）。
 - **字幕**：10 类注入事故自愈率 100%（`reports/battery/_summary.json`）；
-  53 项测试全绿；昇腾卡时全程记账。
+  53 项测试全绿；算力预算全程记账。
 - **收尾**：`AutoLab — 让 AI 研究员替你值夜班。`
 
 ## 可选加长镜（备用于答辩）

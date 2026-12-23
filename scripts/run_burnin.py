@@ -31,7 +31,7 @@ from autolab.simulator.incidents import INCIDENT_LIBRARY  # noqa: E402
 from autolab.simulator.train_sim import SimulatedTrainingJob  # noqa: E402
 
 OUT_DIR = os.path.join(ROOT, "reports", "burnin")
-# 每轮用独立台账：10 类事故是 10 个独立作业，各自带 2 卡时预算；
+# 每轮用独立台账：10 类事故是 10 个独立作业，各自带 2 h预算；
 # 若共用一份 70h 总账，烤机会先撞预算护栏而不是在测稳定性。
 LEDGER = os.path.join(OUT_DIR, "_ledger_cycle.jsonl")
 
@@ -126,7 +126,7 @@ def main() -> int:
         "success_rate": round(total_ok / total_runs, 4) if total_runs else 0.0,
         "card_hours": round(sum(c["card_hours"] for c in cycles) / len(cycles), 3)
         if cycles else 0.0,
-        "card_hours_note": "单轮 10 个作业的模拟卡时均值",
+        "card_hours_note": "单轮 10 个作业的模拟预算均值",
         "incident_types": len(incidents),
         "avg_cycle_s": round(sum(c["wall_s"] for c in cycles) / len(cycles), 2)
         if cycles else 0.0,
@@ -148,7 +148,7 @@ def main() -> int:
                 f"（{summary['success_rate']:.2%}）\n")
         f.write(f"- 异常中断：{summary['errors']} 次\n")
         f.write(f"- 平均每轮耗时：{summary['avg_cycle_s']} 秒\n")
-        f.write(f"- 单轮平均模拟卡时：{summary['card_hours']} h"
+        f.write(f"- 单轮平均模拟预算：{summary['card_hours']} h"
                 f"（10 个独立作业各带 2h 预算，每轮独立台账）\n\n")
         f.write("## 分段稳定性（每 5 分钟）\n\n")
         f.write("| 时间段 | 轮次 | 注入次数 | 成功 | 成功率 |\n")

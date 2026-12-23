@@ -1,4 +1,4 @@
-"""卡时预算台账 —— 昇腾卡时是 AutoLab 的一等公民。
+"""算力预算台账 —— 算力预算（小时）是 AutoLab 的一等公民。
 
 原则：开跑前授权，收工后记账；护栏拦在人类面前而不是算力浪费之后。
 台账为 JSONL 追加写，天然可审计（交给技能管家与报告引用）。
@@ -12,7 +12,7 @@ from typing import Tuple
 
 from ..core.types import ExperimentSpec
 
-DEFAULT_TOTAL_BUDGET = 70.0  # 本届大赛发放的昇腾卡时
+DEFAULT_TOTAL_BUDGET = 70.0  # 默认算力预算总额（小时）
 
 
 class CardHourLedger:
@@ -45,13 +45,13 @@ class CardHourLedger:
         return max(0.0, self.total_budget - self.used)
 
     def authorize(self, spec: ExperimentSpec) -> Tuple[bool, str]:
-        """开工授权：单次实验预算必须小于剩余卡时（含安全余量）。"""
+        """开工授权：单次实验预算必须小于剩余预算（含安全余量）。"""
         remaining = self.remaining()
         safe_cap = remaining * self.safety
         if spec.budget_card_hours <= 0:
-            return False, f"实验预算非法：{spec.budget_card_hours} 卡时"
+            return False, f"实验预算非法：{spec.budget_card_hours} h"
         if spec.budget_card_hours > remaining:
-            return False, (f"实验预算 {spec.budget_card_hours:.2f}h 超过剩余卡时 "
+            return False, (f"实验预算 {spec.budget_card_hours:.2f}h 超过剩余预算 "
                            f"{remaining:.2f}h（总预算 {self.total_budget:.0f}h，"
                            f"已用 {self.used:.2f}h）")
         if spec.budget_card_hours > safe_cap:

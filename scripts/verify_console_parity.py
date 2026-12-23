@@ -5,7 +5,7 @@ Usage:
 
 流程：
   1. 生成 cases（10 类事故 × 默认参数 + 多种子 + 多事故组合 + --no-heal + 未知异常
-     val_loss_spike + 预算拦截 + 卡时投影 HITL）；
+     val_loss_spike + 预算拦截 + 预算投影 HITL）；
   2. Python 引擎逐例实跑（RecordingSim 记录每个 metric 事件）→ 金标准；
   3. node 跑 submission/tools/console_live_cli.js（加载 console_live_engine.js）→ JS 结果；
   4. 逐例比对：status / anomalies / heal_rounds / 诊断序列 / 动作序列 / 逐 epoch loss·acc·lr·

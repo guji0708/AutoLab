@@ -37,7 +37,7 @@ JSONL 串行化（`to_json`/`from_json`），因此进程间/机器间传输零�
 ## 3. 自愈闭环（监督器主循环）
 
 ```
-┌─ ledger.authorize(spec) ──── 预算不足 → abort（不烧一秒卡时）─┐
+┌─ ledger.authorize(spec) ──── 预算不足 → abort（不烧一秒算力）─┐
 ▼                                                              │
 job.start(spec)                                                │
 ┌─── poll() ── 有事件 → engine.feed(ev) ── 诊断 ── Playbook ──┤
@@ -46,7 +46,7 @@ job.start(spec)                                                │
 │      │            └── engine.flush_stream()（重建观察基线）    │
 │      └─ 无事件 → engine.poll_tick()（心跳：流静默检测）        │
 │                                                               │
-│   _budget_watch: 卡时投影超限 → budget_risk → HITL            │
+│   _budget_watch: 预算投影超限 → budget_risk → HITL            │
 └── is_done() ── RunReport + distiller.distill() + ledger.commit ┘
 ```
 
@@ -55,7 +55,7 @@ job.start(spec)                                                │
 2. **总轮次上限**（默认 3），超限 escalate_hitl 停机叫人；
 3. **回滚只回干净检查点**（事故 epoch 的快照含损伤态，回滚目标 = 事故前）；
 4. **处置后清空观察窗口**——旧症状残留不得重复触发处方；
-5. **破坏性动作（restart/kill）必须台账在册**，卡时只增不减。
+5. **破坏性动作（restart/kill）必须台账在册**，预算只增不减。
 
 ## 4. 诊断引擎（两级）
 
@@ -73,7 +73,7 @@ job.start(spec)                                                │
 | | R109 骤降 | 相邻 val_acc 跌 >0.10 |
 | | R110 验证损失突增 | val_loss 单点 >1.8×近窗最小 且 >0.8（规则层未分类的未知异常） |
 | 系统 | R201 OOM / R202 管道停滞 / R203 流静默 / R204 检查点损坏 |
-| 预算 | R3xx 卡时投影超限（supervisor 注入） |
+| 预算 | R3xx 预算投影超限（supervisor 注入） |
 
 **第二级：LLM 会诊（已实现，2026-12-20 实跑）**
 
@@ -109,11 +109,11 @@ instructions 首位（文本梯度：被验证的优先）；LLM 会诊开出的
 写入 `learned_action` 字段，处置手册下次直接复用（免 LLM）。卡片对齐
 JiuwenSwarm Skill 卡格式，可直接发布 Swarm Skills Hub。
 
-## 6. 昇腾算力治理（卡时 = 一等公民）
+## 6. 昇腾算力治理（预算 = 一等公民）
 
 - 台账 `runs/ledger.jsonl`：JSONL 追加式，跨进程可读，演示实拍对象；
 - authorize：预算 > 剩余×0.9（安全帽）→ 拒绝开工；
-- 运行中投影：已耗 + 剩余 epoch×单位卡时 > 预算 → HITL；
+- 运行中投影：已耗 + 剩余 epoch×单位预算 > 预算 → HITL；
 - commit：收工记账（含 aborted，诚实记录失败成本）；
 - 真实后端只累计 NPU 墙钟（CPU/GPU 调试不计费）。
 
@@ -129,7 +129,7 @@ JiuwenSwarm Skill 卡格式，可直接发布 Swarm Skills Hub。
 真机闭环实跑（2026-12-20，HiDevLab `DevEnv_487881` / Ascend910 / TorchNPU 2.14.0，
 真实 CIFAR-10 50,000 训练 + 5,000 验证，ResNet18 12 epoch）：第 2 个 epoch
 注入 lr×20 → 精度骤降 0.4326→0.2412 → R109 命中 → 自动回滚 epoch 0 检查点 →
-恢复并达标 **best val_acc=0.8442**（目标 0.75），自愈 1 轮，NPU 卡时 0.0265h
+恢复并达标 **best val_acc=0.8442**（目标 0.75），自愈 1 轮，NPU 耗时 0.0265h
 （`reports/real_20261220-110155.json`）；同注入 `--no-heal` 对照在 e1 停机
 （hitl_pending，best 0.4166，`reports/real_20261220-110240.json`）。
 

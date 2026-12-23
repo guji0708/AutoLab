@@ -5,7 +5,7 @@
     is_done() / failed() / capabilities()
 
 凡是满足该协议的训练脚本，都可以注册成一个适配器（backend kind），
-然后让监督器 / 诊断规则 / 处置手册 / 卡时台账 / 技能蒸馏整条链路为它服务。
+然后让监督器 / 诊断规则 / 处置手册 / 预算台账 / 技能蒸馏整条链路为它服务。
 内置适配器：
     sim    零依赖模拟靶场（按 CIFAR-10 量级标定，10 类事故可注入）
     real   真实 PyTorch 训练（torch_npu → cuda → cpu 自适应；内置 ResNet18 / CIFAR-10）
@@ -271,7 +271,7 @@ def _register_builtins() -> None:
         register_job(
             "real", _make_real,
             label="真实 PyTorch 训练（torch_npu → cuda → cpu 自适应；内置 ResNet18 / CIFAR-10）",
-            description="真实梯度训练与检查点；昇腾 NPU 墙钟才计卡时",
+            description="真实梯度训练与检查点；昇腾 NPU 墙钟才计预算",
             models=("resnet18",), datasets=("cifar10",),
             defaults={"model": "resnet18", "dataset": "cifar10", "epochs": 12,
                       "target_value": 0.75, "budget_card_hours": 2.0,

@@ -1,16 +1,16 @@
 """AutoLab 真实后端一键演示 —— 在昇腾 NPU（或 CUDA / CPU）上跑完整自愈闭环。
 
 用法：
-    python scripts/run_real_demo.py --probe          # 只做环境自检（零卡时）
+    python scripts/run_real_demo.py --probe          # 只做环境自检（零消耗）
     python scripts/run_real_demo.py                  # 训练 + 监控 + 自愈（真算力）
-    python scripts/run_real_demo.py --epochs 3 --no-heal   # 快速联通性验证（少卡时）
+    python scripts/run_real_demo.py --epochs 3 --no-heal   # 快速联通性验证（少预算）
 
 说明：
     * 后端自动选择：torch_npu → cuda → cpu（打印实际设备，不冒充）；
     * --inject TYPE:EPOCH 在真实训练里做故障注入（混沌工程）：到点放大学习率，
       让 loss 真实爆炸，诊断规则看到的就是真实 loss 曲线，处置也在真机执行；
     * 真实事故（NaN / OOM / 静默）同样由诊断规则识别，规则与模拟器完全相同；
-    * 卡时按 NPU 墙钟累计，CPU / CUDA 调试不计费；
+    * 预算按 NPU 墙钟累计，CPU / CUDA 调试不计费；
     * 报告落盘 reports/real_<ts>.json，台账落盘 runs/ledger.jsonl。
 """
 from __future__ import annotations
@@ -41,9 +41,9 @@ def probe() -> int:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description="AutoLab 真实后端演示")
-    ap.add_argument("--epochs", type=int, default=8, help="训练轮数（默认 8，控制卡时）")
+    ap.add_argument("--epochs", type=int, default=8, help="训练轮数（默认 8，控制预算）")
     ap.add_argument("--target", type=float, default=0.94, help="目标 val_acc")
-    ap.add_argument("--budget", type=float, default=2.0, help="本次实验卡时预算")
+    ap.add_argument("--budget", type=float, default=2.0, help="本次实验算力预算")
     ap.add_argument("--rounds", type=int, default=3, help="最大自愈轮数")
     ap.add_argument("--probe", action="store_true", help="仅环境自检")
     ap.add_argument("--no-heal", action="store_true", help="关闭自愈（对照实验用）")
@@ -132,7 +132,7 @@ def main(argv: list[str]) -> int:
     print(f"最佳 val_acc: {fin.get('best_val_acc')}")
     print(f"目标达成   : {fin.get('target_met')}")
     print(f"自愈轮数   : {fin.get('heal_rounds')}")
-    print(f"消耗卡时   : {fin.get('card_hours')} h（台账剩余 {ledger.remaining():.3f} h）")
+    print(f"消耗算力   : {fin.get('card_hours')} h（台账剩余 {ledger.remaining():.3f} h）")
     print(f"真实耗时   : {wall:.1f} s")
     print(f"报告       : {os.path.relpath(out, ROOT)}")
     return 0 if report.status == "success" else 1

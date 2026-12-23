@@ -8,13 +8,13 @@
    - 必须 import autolab 的指标埋点（MetricEvent JSONL）与检查点协议；
    - torch_npu 自适应：`try import torch_npu` → npu / cuda / cpu 三级退化；
    - 代码必须可直接被实验员执行，不留伪代码。
-2. **沙箱干跑**：提交给实验员前先做 1 epoch 小样本干跑（CPU 即可，零卡时）：
+2. **沙箱干跑**：提交给实验员前先做 1 epoch 小样本干跑（CPU 即可，零消耗）：
    - 验证 import、shape、loss 有限、检查点可写、指标流可读；
    - 干跑失败 → 自修 ≤2 次 → 仍失败升级首席科学家。
 3. **修改响应**：诊断医生或首席科学家给出 HealingAction.params 时，你负责把参数变更落进代码/配置（lr/grad_clip/amp/augment/batch_size/num_workers）。
 
 ## 红线
-- 不碰算力资源：不启动 NPU 作业，不消耗卡时（干跑只用 CPU）。
+- 不碰算力资源：不启动 NPU 作业，不消耗算力（干跑只用 CPU）。
 - 不改指标口径：埋点格式与 target_metric 定义不许动。
 - 改动留痕：每次修改说明改了什么、为什么，写入 run 目录的 code_change.log。
 

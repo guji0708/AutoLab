@@ -47,7 +47,7 @@ ANOMALIES: dict[str, dict] = {
         label="指标流静默（作业假死）", family="system", severity="critical",
         recipe="心跳超时 → 强制杀掉并恢复作业"),
     "budget_risk": dict(
-        label="卡时预算告急", family="budget", severity="warn",
+        label="算力预算告急", family="budget", severity="warn",
         recipe="升级 HITL：向人类确认是否继续"),
     "val_loss_spike": dict(
         label="验证损失突增（规则层未分类的未知异常）", family="progress", severity="warn",

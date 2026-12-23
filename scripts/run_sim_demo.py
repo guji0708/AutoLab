@@ -1,4 +1,4 @@
-"""AutoLab 一键演示 —— 模拟模式全闭环（零卡时，任何机器可复现）。
+"""AutoLab 一键演示 —— 模拟模式全闭环（零消耗，任何机器可复现）。
 
 用法：
     python scripts/run_sim_demo.py                          # 干净实验
@@ -47,7 +47,7 @@ def main():
                     help="逗号分隔的事故列表，见 INCIDENT_LIBRARY；空串=干净实验")
     ap.add_argument("--epochs", type=int, default=60)
     ap.add_argument("--target", type=float, default=0.94)
-    ap.add_argument("--budget", type=float, default=2.0, help="单次实验卡时预算")
+    ap.add_argument("--budget", type=float, default=2.0, help="单次实验算力预算")
     ap.add_argument("--rounds", type=int, default=5, help="最大自愈轮数")
     ap.add_argument("--live", action="store_true", help="实时渲染指标流（含节拍）")
     ap.add_argument("--save-report", default="", help="报告 JSON 输出路径")
@@ -61,7 +61,7 @@ def main():
 
     ledger = CardHourLedger(os.path.join(ROOT, "runs", "ledger.jsonl"))
     print(f"AutoLab 演示 · 目标 val_acc≥{args.target} · 注入事故："
-          f"{incidents or '无'} · 卡时预算 {args.budget}h")
+          f"{incidents or '无'} · 算力预算 {args.budget}h")
     job = SimulatedTrainingJob(live=args.live)
     sup = HealingSupervisor(spec, job, ledger=ledger,
                             on_event=lambda e: on_event(e, args.live))
@@ -77,7 +77,7 @@ def main():
     print(f"遭遇异常   : {report.anomalies}")
     print(f"自愈轮数   : {report.final.get('heal_rounds')} / 上限 {args.rounds}")
     print(f"处置动作   : {[(a.get('kind'), a.get('anomaly')) for a in report.actions]}")
-    print(f"实验卡时   : {report.final.get('card_hours')} h（台账剩余 {ledger.remaining():.3f} h）")
+    print(f"实验预算   : {report.final.get('card_hours')} h（台账剩余 {ledger.remaining():.3f} h）")
     sim_min = report.final.get("wall_sim_s", 0) / 60.0
     print(f"实验时间轴 : {sim_min:.0f} min（模拟）/ 真实耗时 {wall:.1f}s")
 

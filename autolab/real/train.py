@@ -2,7 +2,7 @@
 
 与 SimulatedTrainingJob 完全同协议（start/poll/apply/is_done/result），
 监督器与技能层零改动切换。设计约束：
-- 昇腾卡时只累计 NPU 上的训练墙钟（GPU/CPU 跑本地=零卡时）
+- 算力预算只累计 NPU 上的训练墙钟（GPU/CPU 跑本地=零消耗）
 - 每个 epoch 落一个检查点 + 指标事件；回滚=加载快照+重置 epoch 游标
 - 热调参：lr/weight_decay/裁剪/AMP 在 epoch 边界生效
 - torch/torch_npu 延迟导入：本模块可在无 torch 机器上安全 import
@@ -170,7 +170,7 @@ class RealTrainingJob:
         self._q.put(MetricEvent(**kw))
 
     def _card_add(self, seconds: float):
-        if self._dev_kind == "npu":  # 只有 NPU 计卡时
+        if self._dev_kind == "npu":  # 只有 NPU 计预算
             with self._card_lock:
                 self.card_s += seconds
 

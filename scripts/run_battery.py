@@ -80,13 +80,13 @@ def main(argv: list[str]) -> int:
         ok = "✅" if row["status"] == "success" else "❌"
         print(f"  {ok} {inc:22s} -> {row['status']:12s} "
               f"轮数={row['heal_rounds']} acc={row['best_val_acc']} "
-              f"卡时={row['card_hours']}h")
+              f"预算={row['card_hours']}h")
 
     healed = sum(1 for r in rows if r["status"] == "success")
     rate = healed / len(rows) if rows else 0.0
     total_card = sum(r["card_hours"] or 0 for r in rows)
     print(f"\n自愈率: {healed}/{len(rows)} = {rate:.0%}（承诺 ≥ {PROMISE:.0%}）")
-    print(f"消耗卡时: {total_card:.3f} h（台账剩余 {ledger.remaining():.3f} h）")
+    print(f"消耗算力: {total_card:.3f} h（台账剩余 {ledger.remaining():.3f} h）")
 
     summary = {
         "ts": time.strftime("%Y-%m-%d %H:%M:%S"),

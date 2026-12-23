@@ -294,7 +294,7 @@ async def run(args: dict = None):
             "（离线调试请用: python autolab/swarm/pipeline.py --offline）"
         ) from exc
 
-    goal = args.get("goal") or "ResNet18 在 CIFAR-10 上 val_acc≥94%，预算 2 卡时"
+    goal = args.get("goal") or "ResNet18 在 CIFAR-10 上 val_acc≥94%，预算 2 h"
     backend = str(args.get("backend", "sim")).lower()
     incidents = args.get("incidents", [])
 
@@ -372,7 +372,7 @@ async def run(args: dict = None):
             f"实验方案待批准：\n- 目标: {goal}\n"
             f"- 模型/数据: {spec.model} / {spec.dataset}\n"
             f"- epochs={spec.epochs}, 目标 {spec.target_metric}≥{spec.target_value}\n"
-            f"- 卡时预算 {spec.budget_card_hours}h"
+            f"- 算力预算 {spec.budget_card_hours}h"
             f"（授权{'通过' if ok else '拒绝: ' + reason}，台账剩余 {remain:.1f}h）\n"
             f"批准执行吗？",
             schema=APPROVAL_SCHEMA, label="方案批准", phase="设计")
@@ -461,7 +461,7 @@ async def run(args: dict = None):
     report = core_task.result()
     log(f"训练收工: status={report.status} "
               f"best_val_acc={report.final.get('best_val_acc')} "
-              f"卡时={report.card_hours_used:.2f}h")
+              f"预算={report.card_hours_used:.2f}h")
 
     # ---- 阶段 4: 报告 ----
     phase("报告")
@@ -489,7 +489,7 @@ async def run(args: dict = None):
                    f"{report.final.get('best_val_acc')}（目标 {spec.target_value}），"
                    f"{report.final.get('epochs_done')} epochs，"
                    f"自愈 {report.final.get('heal_rounds', 0)} 轮，"
-                   f"卡时 {report.card_hours_used:.2f}h")
+                   f"预算 {report.card_hours_used:.2f}h")
 
     # ---- 阶段 5: 蒸馏 ----
     phase("蒸馏")
@@ -561,7 +561,7 @@ def _offline(args: dict) -> dict:
                 for c in touched]
     print(f"\n[offline] status={report.status} "
           f"best_val_acc={report.final.get('best_val_acc')} "
-          f"卡时={report.card_hours_used:.2f}h "
+          f"预算={report.card_hours_used:.2f}h "
           f"技能卡={[c['swarm_skill']['name'] for c in touched]}")
     for p in exported:
         print(f"[offline] Agent Skill 导出: {p}")
@@ -572,7 +572,7 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(description="AutoLab Swarmflow pipeline")
     ap.add_argument("--offline", action="store_true", help="无 jiuwenswarm 调试")
-    ap.add_argument("--goal", default="ResNet18 在 CIFAR-10 上 val_acc≥94%，预算 2 卡时")
+    ap.add_argument("--goal", default="ResNet18 在 CIFAR-10 上 val_acc≥94%，预算 2 h")
     ap.add_argument("--incidents", nargs="*", default=[])
     ap.add_argument("--epochs", type=int, default=60)
     ap.add_argument("--backend", default="sim", help="作业适配器 kind（sim/real/插件注册的）")

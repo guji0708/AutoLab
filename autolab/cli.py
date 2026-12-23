@@ -5,10 +5,10 @@
 
 用法：
     python -m autolab adapters                       列出已注册的训练后端
-    python -m autolab run --goal "把 ResNet18 在 CIFAR-10 上训到 94%，预算 2 卡时"
+    python -m autolab run --goal "把 ResNet18 在 CIFAR-10 上训到 94%，预算 2 h"
     python -m autolab run --backend real --goal "ResNet18 在 CIFAR-10 上训到 75%" --inject lr_spike:1
     python -m autolab run --adapter examples/digits_mlp_adapter.py \
-        --goal "用 MLP 在 digits8 上训到 92%，预算 0.5 卡时" --inject lr_spike:4
+        --goal "用 MLP 在 digits8 上训到 92%，预算 0.5 h" --inject lr_spike:4
 """
 from __future__ import annotations
 
@@ -70,7 +70,7 @@ def _print_summary(report, ledger, elapsed: float) -> None:
         print("处置动作   : " + "；".join(
             f"{a.get('kind')} {a.get('params') or ''} [{a.get('anomaly')}]"
             for a in report.actions))
-    card = f"卡时 {f.get('card_hours', 0.0):.4f}h"
+    card = f"预算 {f.get('card_hours', 0.0):.4f}h"
     if ledger is not None:
         card += f"（台账剩余 {ledger.remaining():.2f}h）"
     print(f"资源       : {card} · 耗时 {elapsed:.1f}s")
@@ -99,7 +99,7 @@ def cmd_run(ns) -> int:
     from autolab.healing.supervisor import HealingSupervisor
 
     _load_adapters(ns.adapter, ns.quiet)
-    goal = ns.goal or "把 ResNet18 在 CIFAR-10 上训到 94%，预算 2 卡时"
+    goal = ns.goal or "把 ResNet18 在 CIFAR-10 上训到 94%，预算 2 h"
     fields = parse_goal(goal, {
         "model": ns.model, "dataset": ns.dataset, "target": ns.target,
         "budget": ns.budget, "epochs": ns.epochs, "lr": ns.lr,
@@ -230,7 +230,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--model", default=None, help="覆盖模型名")
     p_run.add_argument("--dataset", default=None, help="覆盖数据集名")
     p_run.add_argument("--target", type=float, default=None, help="目标指标值（如 0.94）")
-    p_run.add_argument("--budget", type=float, default=None, help="卡时预算（小时）")
+    p_run.add_argument("--budget", type=float, default=None, help="算力预算（小时）")
     p_run.add_argument("--epochs", type=int, default=None)
     p_run.add_argument("--lr", type=float, default=None)
     p_run.add_argument("--batch-size", dest="batch_size", type=int, default=None)
@@ -243,7 +243,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--no-heal", dest="no_heal", action="store_true",
                        help="关闭自愈（对照实验）")
     p_run.add_argument("--ledger", default=str(_ROOT / "runs" / "ledger.jsonl"),
-                       help="卡时台账路径（空串=不记账）")
+                       help="预算台账路径（空串=不记账）")
     p_run.add_argument("--skills-dir", dest="skills_dir", default="",
                        help="技能库目录（默认 <repo>/skills）")
     p_run.add_argument("--no-distill", dest="no_distill", action="store_true")

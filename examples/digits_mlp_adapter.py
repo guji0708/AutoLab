@@ -3,7 +3,7 @@
 任务：8×8 合成数字（digits8）上训练两层 MLP（64→24→10，tanh + softmax）。
 它和 AutoLab 自带的 ResNet18 / CIFAR-10 演示毫无关系 —— 用于证明：
 任何按「作业协议」（autolab/core/protocol.py）实现的训练脚本，都能被同一套
-监督器 / 诊断规则（13 条 R1xx-R2xx）/ 处置手册 / 卡时台账 / 技能蒸馏接管。
+监督器 / 诊断规则（13 条 R1xx-R2xx）/ 处置手册 / 预算台账 / 技能蒸馏接管。
 
 支持的事故注入（ExperimentSpec.incidents）：
     {"type": "lr_spike", "at_epoch": 3, "lr_mult": 15}   第 3 个 epoch 起 lr×15
@@ -12,7 +12,7 @@
 
 用法：
     python -m autolab run --adapter examples/digits_mlp_adapter.py \
-        --goal "用 MLP 在 digits8 上训到 92%，预算 0.5 卡时" \
+        --goal "用 MLP 在 digits8 上训到 92%，预算 0.5 h" \
         --inject lr_spike:3 --save-report reports/custom_digits.json
     # 或：把本目录加入 AUTOLAB_ADAPTERS 环境变量，之后 --backend digits_mlp 可用
 """
@@ -199,7 +199,7 @@ class DigitsMLPJob:
         self.train_per_class = train_per_class
         self.val_per_class = val_per_class
         self.epoch_s = epoch_seconds
-        self.card_s = 0.0               # CPU 作业不计昇腾卡时
+        self.card_s = 0.0               # CPU 作业不计算力预算
         self.card_s_per_epoch = 20.0    # 预算投影用（与台账同一口径）
         self.e = 0
         self.batch = 32

@@ -4,7 +4,7 @@
 
 - **max_parallel_teammates**: 5
 - **total_wall_clock_budget**: 4h（单次实验从意图到报告的上限；
-  与卡时预算独立，超时走失败处理）
+  与算力预算独立，超时走失败处理）
 - **total_token_budget**: 500000 tokens（五角色合计；
   Leader 应在 phases 间检查消耗，剩余 <20% 时收敛措辞）
 - **card_hour_budget**: 由 ExperimentSpec.budget_card_hours 携带，
@@ -12,7 +12,7 @@
 
 ## Behavioral Constraints
 
-1. **卡时一等公民**: 任何消耗昇腾的动作前必须有 ledger.authorize 记录；
+1. **预算一等公民**: 任何消耗昇腾的动作前必须有 ledger.authorize 记录；
    CPU 调试零记账，禁止"顺手在 NPU 上试一下"。
 2. **两道 HITL 关卡**: 方案批准（一次问答）与预算/边界升级。
    其余环节默认自主，禁止把用户当确认按钮刷屏。

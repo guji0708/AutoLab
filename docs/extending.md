@@ -1,6 +1,6 @@
 # 接入你自己的任务 —— AutoLab 适配器开发指南
 
-> AutoLab 的确定性核心（监督器 / 诊断规则 / 处置手册 / 卡时台账 / 技能蒸馏）
+> AutoLab 的确定性核心（监督器 / 诊断规则 / 处置手册 / 预算台账 / 技能蒸馏）
 > 不认识 "ResNet" 或 "CIFAR"，只认识一份**作业协议**。
 > 写一个适配器把自有训练循环包一层，就能获得同一套 7×24 值守、事故自愈、
 > 预算护栏与技能复利 —— 你的任务不必是 ResNet18 / CIFAR-10。
@@ -10,7 +10,7 @@
 | kind | 说明 | models | datasets | 自动选用 |
 |:---|:---|:---|:---|:---|
 | `sim` | 零依赖模拟靶场（CIFAR-10 量级曲线，10 类事故可注入） | resnet18 | cifar10 | 是（兜底） |
-| `real` | 真实 PyTorch 训练（torch_npu → cuda → cpu；昇腾 NPU 才计卡时） | resnet18 | cifar10 | 否（需 `--backend real`） |
+| `real` | 真实 PyTorch 训练（torch_npu → cuda → cpu；昇腾 NPU 才计预算） | resnet18 | cifar10 | 否（需 `--backend real`） |
 | `digits_mlp` | 示例插件：8×8 合成数字 + 两层 MLP（纯标准库） | mlp | digits8 | 是 |
 
 用户目标若超出所选后端的能力（例如"用 ViT 在 ImageNet 上训到 80%"，而只有
@@ -18,7 +18,7 @@
 你的任务替换成它自己的例子：
 
 ```
-$ python -m autolab run --goal "用 ViT 在 ImageNet 上训到 80%，预算 3 卡时"
+$ python -m autolab run --goal "用 ViT 在 ImageNet 上训到 80%，预算 3 h"
 [autolab] ✗ 后端 sim（模拟靶场…）不支持：model='vit'（支持：['resnet18']）；
 dataset='imagenet'（支持：['cifar10']）。可修改 --goal 或 --model/--dataset
 指向受支持的任务，或接入自己的适配器（docs/extending.md）
@@ -98,7 +98,7 @@ register_job(
 ```bash
 # ① 临时加载插件文件
 python -m autolab run --adapter my_job_adapter.py \
-    --goal "用 my_model 在 my_data 上训到 90%，预算 1 卡时"
+    --goal "用 my_model 在 my_data 上训到 90%，预算 1 h"
 
 # ② 设环境变量，之后任意入口（包括 Swarmflow pipeline）都能用 --backend my_job
 export AUTOLAB_ADAPTERS=/abs/path/my_job_adapter.py      # Windows: ; 分隔
@@ -115,12 +115,12 @@ python -m autolab adapters                               # 应看到 my_job
 ```bash
 # 自愈：第 5 个 epoch 注入 lr×15 → 真实训练发散 → R109 → 回滚 → 恢复达标
 python -m autolab run --adapter examples/digits_mlp_adapter.py \
-    --goal "用 MLP 在 digits8 上训到 92%，预算 0.5 卡时" --inject lr_spike:4 \
+    --goal "用 MLP 在 digits8 上训到 92%，预算 0.5 h" --inject lr_spike:4 \
     --save-report reports/custom_digits_heal.json
 
 # 对照：同一注入关闭自愈 → hitl_pending 停机，精度停在骤降前
 python -m autolab run --adapter examples/digits_mlp_adapter.py \
-    --goal "用 MLP 在 digits8 上训到 92%，预算 0.5 卡时" --inject lr_spike:4 --no-heal
+    --goal "用 MLP 在 digits8 上训到 92%，预算 0.5 h" --inject lr_spike:4 --no-heal
 ```
 
 实测（2026-12-23，本机 CPU，约 1.5 秒）：
@@ -158,7 +158,7 @@ python -m autolab run --goal "..."         # 目标 → 规则解析 → 能力�
   --incidents loss_explosion   sim 靶场事故名简写（10 类见 simulator/incidents.py）
   --no-heal              关闭自愈（对照，max_heal_rounds=0）
   --rounds N             最大自愈轮数（默认 3）
-  --ledger PATH          卡时台账（默认 <repo>/runs/ledger.jsonl；空串=不记账）
+  --ledger PATH          预算台账（默认 <repo>/runs/ledger.jsonl；空串=不记账）
   --skills-dir PATH      技能库目录（默认 <repo>/skills）
   --no-distill           不蒸馏技能卡
   --save-report PATH     保存完整报告 JSON（含 timeline / diagnoses / actions）

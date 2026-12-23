@@ -11,7 +11,7 @@
 > 一句实验目标 → 五个 Agent 接力 → 实验自愈完成 → 经验沉淀成可复用技能
 
 ```
-你（在 IM 里）: "ResNet18 在 CIFAR-10 上调到 94%，预算 2 卡时"
+你（在 IM 里）: "ResNet18 在 CIFAR-10 上调到 94%，预算 2 h"
 AutoLab:       首席科学家出方案 → 算法工程师写代码 → 实验员提交算力
                第 40 分钟 loss 爆炸 → 自主回滚 + lr×0.1 + 梯度裁剪 → 训练继续
                技能管家把这次处置蒸馏成 autolab-heal-loss_explosion（版本 +1）
@@ -27,7 +27,7 @@ AutoLab 把「炼丹」中最耗人的环节——盯训练、救事故、攒经
 |:---|:---|:---|
 | 首席科学家 | 意图 → 实验方案 | 把目标翻译成预算内的可执行计划 |
 | 算法工程师 | 生成训练代码 | PyTorch + torch_npu，先沙箱干跑 |
-| 实验员 | 调度昇腾算力 | 卡时守门人，超支就叫人 |
+| 实验员 | 调度昇腾算力 | 预算守门人，超支就叫人 |
 | 诊断医生 | 监控指标流 | 规则首诊 + LLM 会诊，处方进手册 |
 | 技能管家 | 蒸馏 Swarm Skill | 集群越用越强的复利账本 |
 
@@ -48,7 +48,7 @@ python scripts/run_battery.py
 ```
 
 - 在线体验（免安装）：<https://guji0708.github.io/AutoLab/> —— 离线单文件控制台，打开即看；
-- Docker 一条命令：`docker build -t autolab . && docker run --rm autolab run --goal "把 ResNet18 在 CIFAR-10 上训到 92%，预算 1.5 卡时" --incidents loss_explosion`；
+- Docker 一条命令：`docker build -t autolab . && docker run --rm autolab run --goal "把 ResNet18 在 CIFAR-10 上训到 92%，预算 1.5 h" --incidents loss_explosion`；
 - 核心包纯标准库，评委机器上一条命令即可复现。需要 pytest 时：
   `uv venv && uv pip install pytest && .venv/Scripts/python.exe -m pytest`。
 
@@ -63,12 +63,12 @@ AutoLab 的核心不认识 "ResNet" 或 "CIFAR"，只认识一份**作业协议*
 python -m autolab adapters
 
 # 下达你自己的指令（确定性核心本地跑完：解析目标 → 能力校验 → 自愈闭环 → 报告 → 蒸馏）
-python -m autolab run --goal "把 ResNet18 在 CIFAR-10 上训到 92%，预算 1.5 卡时" \
+python -m autolab run --goal "把 ResNet18 在 CIFAR-10 上训到 92%，预算 1.5 h" \
     --incidents loss_explosion --save-report reports/my_run.json
 
 # 别人的任务：加载自定义适配器（示例 = 8×8 合成数字 + 两层 MLP，纯标准库，与 CIFAR 无关）
 python -m autolab run --adapter examples/digits_mlp_adapter.py \
-    --goal "用 MLP 在 digits8 上训到 92%，预算 0.5 卡时" --inject lr_spike:4
+    --goal "用 MLP 在 digits8 上训到 92%，预算 0.5 h" --inject lr_spike:4
 #   → 第 5 个 epoch 注入 lr 突增 → R109 acc_collapse → rollback epoch=3 → 恢复达标 0.932
 #   → --no-heal 对照：hitl_pending 停机，best 0.856
 ```
@@ -88,7 +88,7 @@ python -m autolab run --adapter examples/digits_mlp_adapter.py \
 |:---|:---|:---|
 | 事故自愈率 | **10/10 = 100%** | ≥ 80% |
 | 平均自愈轮数 | 1.0 轮（上限 3） | — |
-| 单次实验卡时（模拟记账） | 0.24–0.28 h | 台账制 |
+| 单次实验预算（模拟记账） | 0.24–0.28 h | 台账制 |
 | 测试 | 69 项全绿 | — |
 
 10 类注入事故：损失 NaN / 损失爆炸 / 平台期 / 过拟合 / 学习率震荡 /
@@ -154,7 +154,7 @@ Swarmflow 会诊桥在引擎作用域内调 `diagnostician` Agent（`HEAL_SCHEMA
 |:---|:---|:---|
 | 结局 | **success**，best val_acc **0.8442**（目标 0.75） | hitl_pending 停机，best 0.4166 |
 | 诊断/处置 | R109 acc_collapse（0.4326→0.2412）→ 回滚 epoch 0 | R109 命中但自愈关闭 → 升级 HITL |
-| 自愈轮数 / 卡时 / 墙钟 | 1 轮 / 0.0265 h / 103.3 s | 0 轮 / 0.0042 h / 17.3 s（2 epoch 后中断） |
+| 自愈轮数 / 预算 / 墙钟 | 1 轮 / 0.0265 h / 103.3 s | 0 轮 / 0.0042 h / 17.3 s（2 epoch 后中断） |
 
 证据：`reports/real_20261220-110155.json`（37 条事件）、`reports/real_20261220-110240.json`。
 
@@ -179,12 +179,12 @@ no_heal 4/10、blind_restart 9/10（仅 overfitting 失败）、rollback_only 7/
 ### 8. 在线控制台 v4：内置 JS 确定性核心（2026-12-23）
 
 - 在线体验 <https://guji0708.github.io/AutoLab/> 的「实时自愈实验室」页签内置与 Python 引擎逐行同构的
-  JS 内核（模拟器 + 13 条诊断规则 + 处置手册 + 卡时台账；自实现 CPython MT19937/gauss，同种子逐 epoch 同值）；
+  JS 内核（模拟器 + 13 条诊断规则 + 处置手册 + 预算台账；自实现 CPython MT19937/gauss，同种子逐 epoch 同值）；
 - 评委任选事故（10 类可多选 + 未知异常 `val_loss_spike`）、种子、epochs、目标、预算、自愈轮数上限，
   或勾选「关闭自愈（`--no-heal` 对照）」，实时看 事故注入 → 规则诊断 → 处方 → 回滚/调参 → 达标；
 - 对拍：`python scripts/verify_console_parity.py .`（加载 `scripts/console_live_engine.js`，用 node 跑同一组用例）
   以 Python 引擎为金标准逐 epoch 比对 23 个场景（10 类事故 + 4 个种子 + 4 组多事故组合 + `--no-heal` +
-  `val_loss_spike` 会诊处方 + 预算 HITL + 台账拦截）：**23/23 通过，逐 epoch loss / acc / lr / 卡时最大偏差 = 0**；
+  `val_loss_spike` 会诊处方 + 预算 HITL + 台账拦截）：**23/23 通过，逐 epoch loss / acc / lr / 预算最大偏差 = 0**；
   报告：`reports/console_v4_parity.json`；
 - 标准场景（单事故 + 种子 42 + 默认参数）页面自动显示「与 Python 引擎金标准逐 epoch 一致」徽标。
 
@@ -221,7 +221,7 @@ print(report.status, report.final["best_val_acc"])
 ```bash
 # ① Swarmflow 编排脚本（集群内执行，LLM Agent + 确定性核心接力）
 #    Leader 会话: swarmflow(script_path="autolab/swarm/pipeline.py",
-#                          args={"goal": "ResNet18 CIFAR-10 到 94%，预算2卡时"})
+#                          args={"goal": "ResNet18 CIFAR-10 到 94%，预算2 h"})
 # 离线等价物（无 LLM Key 也能跑同一条流水线的确定性部分）:
 python autolab/swarm/pipeline.py --offline --incidents loss_explosion
 
@@ -230,7 +230,7 @@ swarmskills/autolab-experiment-swarm/
 ├── SKILL.md            角色表 + 工作流总览（YAML frontmatter）
 ├── roles/*.md          五角色：身份/成功标准/边界/输出契约/Inline Persona
 ├── workflow.md         Mermaid 流程图 + 7 步协议 + 验收标准
-├── bind.md             卡时/token/轮次约束 + 失败降级预案
+├── bind.md             预算/token/轮次约束 + 失败降级预案
 └── dependencies.yaml   依赖声明（工具三件套）
 ```
 
@@ -253,7 +253,7 @@ autolab/
 │   ├── simulator/           确定性训练模拟器 + 10 类事故注入
 │   ├── diagnosis/           规则诊断引擎（R1xx 损失族/R2xx 系统族）
 │   ├── healing/             处置手册 + 自愈监督器（闭环主循环）
-│   ├── budget/              昇腾卡时台账（预算护栏）
+│   ├── budget/              昇腾预算台账（预算护栏）
 │   ├── skills/              技能蒸馏：轨迹 → Swarm Skill 卡
 │   ├── real/                真实后端：PyTorch/torch_npu 训练作业
 │   └── swarm/               Swarmflow 编排 + 真模型后端 + 引擎引导

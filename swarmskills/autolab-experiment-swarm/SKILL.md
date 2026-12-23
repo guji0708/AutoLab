@@ -18,8 +18,8 @@ roles:
   - id: chief-scientist
     name: 首席科学家
     kind: ai_agent
-    description: 解析实验意图，产出可执行 ExperimentSpec 并守住卡时预算
-    purpose: 解析实验意图，产出可执行 ExperimentSpec 并守住卡时预算
+    description: 解析实验意图，产出可执行 ExperimentSpec 并守住算力预算
+    purpose: 解析实验意图，产出可执行 ExperimentSpec 并守住算力预算
     skills: []
     tools: []
   - id: algorithm-engineer
@@ -32,8 +32,8 @@ roles:
   - id: experimenter
     name: 实验员
     kind: ai_agent
-    description: 调度昇腾算力执行训练作业，卡时唯一守门人
-    purpose: 调度昇腾算力执行训练作业，卡时唯一守门人
+    description: 调度昇腾算力执行训练作业，预算唯一守门人
+    purpose: 调度昇腾算力执行训练作业，预算唯一守门人
     skills: []
     tools: []
   - id: diagnostician
@@ -63,12 +63,12 @@ roles:
    autolab 核心包可用（`python -c "import autolab"`）。缺失则提示用户安装
    （`pip install -e <autolab 仓库路径>`），用户决定是否继续。
 1. **chief-scientist 解析意图** — 用户一句话 → 结构化 ExperimentSpec
-   （模型/数据集/epochs/目标指标/卡时预算），核对台账余额，产出方案摘要。
+   （模型/数据集/epochs/目标指标/算力预算），核对台账余额，产出方案摘要。
 2. **HITL 方案批准** — 用户确认方案与预算（一次性，答完即走）。
 3. **algorithm-engineer 生成代码** — 真实后端：按窄域模板生成
    train.py 配置并 CPU 干跑自检（≤2 次自修）；模拟后端：跳过（确定性模板就绪）。
-4. **experimenter 执行训练** — 卡时授权通过后启动作业；运行中投影
-   卡时消耗，超限即升级 HITL。
+4. **experimenter 执行训练** — 预算授权通过后启动作业；运行中投影
+   预算消耗，超限即升级 HITL。
 5. **diagnostician 途中自愈** — 规则引擎首诊（R1xx/R2xx），疑难或两轮
    无效时 LLM 会诊；处置后观察 ≥2 epoch 再离场。
 6. **skill-keeper 蒸馏经验** — 轨迹 → 技能卡（version+1、stats 累计），
@@ -92,6 +92,6 @@ roles:
 | File | What it contains | When to read |
 |------|------------------|--------------|
 | [workflow.md](workflow.md) | Mermaid 流程图、阶段协议、自愈闭环与验收标准 | 首次分派前 — 完整执行手册 |
-| [bind.md](bind.md) | 卡时/token/轮次约束、行为边界、失败处理与降级 | 遇到限制、处理失败或需降级时 |
+| [bind.md](bind.md) | 预算/token/轮次约束、行为边界、失败处理与降级 | 遇到限制、处理失败或需降级时 |
 | [roles/*.md](roles/) | 五个角色的身份、成功标准、边界、输出格式、Inline Persona | 分派每个队友前 |
 | [dependencies.yaml](dependencies.yaml) | 对 autolab 核心包与工具的依赖声明 | 启动时验证 |

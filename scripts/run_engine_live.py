@@ -69,7 +69,7 @@ if __name__ == "__main__":
 
     ap = argparse.ArgumentParser(description="AutoLab × Swarmflow × DeepSeek 实跑")
     ap.add_argument("--incidents", nargs="*", default=["loss_explosion"])
-    ap.add_argument("--goal", default="ResNet18 在 CIFAR-10 上 val_acc≥94%，预算 2 卡时")
+    ap.add_argument("--goal", default="ResNet18 在 CIFAR-10 上 val_acc≥94%，预算 2 h")
     ap.add_argument("--backend", default="sim", choices=["sim", "real"])
     ns = ap.parse_args()
     asyncio.run(main(ns.incidents, ns.goal, ns.backend))

@@ -32,7 +32,7 @@
 <rect x="748.8" y="88" width="266.4" height="104" rx="9" fill="#15243A" stroke="#27405F" stroke-width="1.5"/>
 <text x="762.8" y="116" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" fill="#E8EEF7" text-anchor="start">实验员</text>
 <text x="762.8" y="140" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="400" fill="#8FA3BF" text-anchor="start">experimenter</text>
-<text x="762.8" y="164" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="400" fill="#8FA3BF" text-anchor="start">提交作业 · 卡时守门</text>
+<text x="762.8" y="164" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="400" fill="#8FA3BF" text-anchor="start">提交作业 · 预算守门</text>
 <rect x="1027.1999999999998" y="88" width="266.4" height="104" rx="9" fill="#15243A" stroke="#27405F" stroke-width="1.5"/>
 <text x="1041.1999999999998" y="116" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" fill="#E8EEF7" text-anchor="start">诊断医生</text>
 <text x="1041.1999999999998" y="140" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="400" fill="#8FA3BF" text-anchor="start">diagnostician</text>
@@ -59,7 +59,7 @@
 <text x="1208.0" y="280" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" fill="#8FA3BF" text-anchor="end">监督器 → 作业 · 处方</text>
 <rect x="1236.0" y="254" width="336.0" height="42" rx="21" fill="#15243A" stroke="#27405F" stroke-width="1.5"/>
 <text x="1254.0" y="280" font-family="Consolas, Menlo, monospace" font-size="15" font-weight="700" fill="#F0A93B" text-anchor="start">RunReport</text>
-<text x="1556.0" y="280" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" fill="#8FA3BF" text-anchor="end">收工 · 时间线 / 卡时</text>
+<text x="1556.0" y="280" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" fill="#8FA3BF" text-anchor="end">收工 · 时间线 / 预算</text>
 <rect x="28" y="312" width="1544" height="102" rx="12" fill="#101D31" stroke="#1E3350" stroke-width="1.5"/>
 <rect x="28" y="312" width="6" height="102" rx="3" fill="#35C58A"/>
 <text x="46" y="360.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#E8EEF7" text-anchor="start">L4 核心层</text>
@@ -81,7 +81,7 @@
 <text x="762.8" y="390" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" fill="#8FA3BF" text-anchor="start">rollback / adjust / restart / hitl</text>
 <rect x="1027.1999999999998" y="320" width="266.4" height="86" rx="9" fill="#15243A" stroke="#27405F" stroke-width="1.5"/>
 <rect x="1027.1999999999998" y="320" width="4" height="86" rx="2" fill="#35C58A"/>
-<text x="1041.1999999999998" y="344" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#E8EEF7" text-anchor="start">卡时台账</text>
+<text x="1041.1999999999998" y="344" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#E8EEF7" text-anchor="start">预算台账</text>
 <text x="1041.1999999999998" y="366" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="400" fill="#8FA3BF" text-anchor="start">CardHourLedger</text>
 <text x="1041.1999999999998" y="390" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" fill="#8FA3BF" text-anchor="start">authorize → 投影 → commit</text>
 <rect x="1305.6" y="320" width="266.4" height="86" rx="9" fill="#15243A" stroke="#27405F" stroke-width="1.5"/>
@@ -107,7 +107,7 @@
 <rect x="1120.0" y="430" width="4" height="76" rx="2" fill="#F0A93B"/>
 <text x="1134.0" y="452" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" fill="#E8EEF7" text-anchor="start">统一接口</text>
 <text x="1134.0" y="474" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="400" fill="#8FA3BF" text-anchor="start">start / poll / apply / result</text>
-<text x="1134.0" y="496" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="400" fill="#8FA3BF" text-anchor="start">NPU 墙钟才计卡时</text>
+<text x="1134.0" y="496" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="400" fill="#8FA3BF" text-anchor="start">NPU 墙钟才计预算</text>
 <text x="28" y="538" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#E8EEF7" text-anchor="start">每次实验都留下可核对的资产（评审可逐条打开）</text>
 <rect x="192.0" y="546" width="268.0" height="48" rx="8" fill="#15243A" stroke="#27405F" stroke-width="1.5"/>
 <text x="204.0" y="566" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#4A8CFF" text-anchor="start">reports/*.json</text>
@@ -120,7 +120,7 @@
 <text x="760.0" y="585" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="400" fill="#8FA3BF" text-anchor="start">技能卡 v1→v2 · provenance</text>
 <rect x="1026.0" y="546" width="268.0" height="48" rx="8" fill="#15243A" stroke="#27405F" stroke-width="1.5"/>
 <text x="1038.0" y="566" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#4A8CFF" text-anchor="start">runs/ledger.jsonl</text>
-<text x="1038.0" y="585" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="400" fill="#8FA3BF" text-anchor="start">卡时账本 · 每笔可审</text>
+<text x="1038.0" y="585" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="400" fill="#8FA3BF" text-anchor="start">预算账本 · 每笔可审</text>
 <rect x="1304.0" y="546" width="268.0" height="48" rx="8" fill="#15243A" stroke="#27405F" stroke-width="1.5"/>
 <text x="1316.0" y="566" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#4A8CFF" text-anchor="start">logs/llm_calls_*.jsonl</text>
 <text x="1316.0" y="585" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="400" fill="#8FA3BF" text-anchor="start">真实模型调用留痕</text>
@@ -131,7 +131,7 @@
 <text x="670.0" y="634" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" fill="#E8EEF7" text-anchor="start">② LLM 不持有不可撤销的权力</text>
 <text x="670.0" y="658" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="400" fill="#8FA3BF" text-anchor="start">规则兜底 + 破坏性动作 HITL + 重试上限。</text>
 <rect x="1120.0" y="606" width="452.0" height="66" rx="9" fill="#1B2E49" stroke="#27405F" stroke-width="1.5"/>
-<text x="1134.0" y="634" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" fill="#E8EEF7" text-anchor="start">③ 卡时是一等公民</text>
+<text x="1134.0" y="634" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" fill="#E8EEF7" text-anchor="start">③ 预算是一等公民</text>
 <text x="1134.0" y="658" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="400" fill="#8FA3BF" text-anchor="start">开跑前授权，运行中投影，收工后记账。</text>
 <text x="28" y="704" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="400" fill="#6D86A6" text-anchor="start">证据：engine_live_20261220-131812.json · burnin_20261220-154852.md · real_hidelab_20261220.json · 69 项测试全绿</text>
 <text x="1572" y="704" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="400" fill="#6D86A6" text-anchor="end">AutoLab · 沉默不是代表我的错队 · openJiuwen 智能体创新大赛</text>

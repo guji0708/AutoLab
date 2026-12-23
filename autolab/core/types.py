@@ -55,7 +55,7 @@ class ExperimentSpec:
     epochs: int = 60
     target_metric: str = "val_acc"
     target_value: float = 0.94
-    budget_card_hours: float = 2.0          # 本单实验申请的昇腾卡时
+    budget_card_hours: float = 2.0          # 本单实验申请的算力预算
     seed: int = 42
     mode: str = "sim"                       # sim | real
     max_heal_rounds: int = 3                # 自愈轮数上限（超限→HITL）
@@ -158,7 +158,7 @@ class RunReport:
     status: str                              # success | failed | aborted | hitl_pending
     final: dict = field(default_factory=dict)      # 最终指标 + 结论
     wall_time_s: float = 0.0                 # 实验时间线时长（秒）
-    card_hours_used: float = 0.0             # 本次消耗卡时
+    card_hours_used: float = 0.0             # 本次消耗算力
     timeline: list[dict] = field(default_factory=list)   # 事件流水（含诊断/干预标记）
     diagnoses: list[dict] = field(default_factory=list)
     actions: list[dict] = field(default_factory=list)

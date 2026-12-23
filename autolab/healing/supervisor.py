@@ -223,7 +223,7 @@ class HealingSupervisor:
                                evidence={"used_h": round(used, 3),
                                          "projected_h": round(projected, 3),
                                          "budget_h": self.spec.budget_card_hours},
-                               recommendation="卡时投影超限，升级 HITL")
+                               recommendation="算力预算投影超限，升级 HITL")
             self._handle(d, set())
 
     # ------------------------------------------------------------------ compose

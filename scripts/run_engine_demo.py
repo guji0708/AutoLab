@@ -43,8 +43,8 @@ FIXTURES = {
     "report-writer": {
         "summary": "ResNet18/CIFAR-10 达标；训练第 41 分钟 loss 爆炸，"
                    "集群 1 轮自愈（回滚最近完好检查点 + lr×0.1 + 梯度裁剪），"
-                   "最终 val_acc 94.4%，卡时 0.25h，台账剩余充足。",
-        "key_numbers": ["val_acc 94.4%", "1 轮自愈", "卡时 0.25h"],
+                   "最终 val_acc 94.4%，预算 0.25h，台账剩余充足。",
+        "key_numbers": ["val_acc 94.4%", "1 轮自愈", "预算 0.25h"],
     },
     # 技能管家（schema=None → 纯文本）
     "skill-keeper": "已蒸馏 loss_explosion 处置技能并升版；"
@@ -58,7 +58,7 @@ PIPELINE = ROOT / "autolab" / "swarm" / "pipeline.py"
 
 async def main(incidents: list[str], llm_down: bool = False) -> None:
     args = {
-        "goal": "ResNet18 在 CIFAR-10 上 val_acc≥94%，预算 2 卡时",
+        "goal": "ResNet18 在 CIFAR-10 上 val_acc≥94%，预算 2 h",
         "backend": "sim",
         "incidents": incidents,
     }
