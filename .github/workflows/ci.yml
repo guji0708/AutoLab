@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: tests + battery + baselines (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test runner (core has zero runtime deps)
+        run: python -m pip install --upgrade pip pytest
+      - name: Unit tests (69)
+        run: python -m pytest tests -q
+      - name: Incident battery — expect 10/10 self-healed
+        run: |
+          python scripts/run_battery.py
+          python - <<'PY'
+          import json
+          s = json.load(open('reports/battery/_summary.json', encoding='utf-8'))
+          assert s['incident_count'] == 10 and s['healed'] == 10, s
+          assert s['self_heal_rate'] == 1.0, s
+          print('battery OK: 10/10, self_heal_rate = 1.0')
+          PY
+      - name: Baselines — expect 4/7/9/10
+        run: |
+          python scripts/run_baselines.py
+          python - <<'PY'
+          import glob, json
+          f = sorted(glob.glob('reports/baselines/baselines_*.json'))[-1]
+          s = {r['strategy']: r['success'] for r in json.load(open(f, encoding='utf-8'))['summary']}
+          assert s == {'no_heal': 4, 'blind_restart': 9, 'rollback_only': 7, 'autolab': 10}, s
+          print('baselines OK:', s)
+          PY
+      - name: CLI — custom task adapter end-to-end (digits8 MLP, not CIFAR)
+        run: |
+          python -m autolab adapters
+          python -m autolab run --adapter examples/digits_mlp_adapter.py \
+            --goal "用 MLP 在 digits8 上训到 92%，预算 0.5 卡时" --inject lr_spike:4 \
+            --ledger "" --skills-dir /tmp/skills --save-report /tmp/custom_digits.json
+          python - <<'PY'
+          import json
+          r = json.load(open('/tmp/custom_digits.json', encoding='utf-8'))
+          assert r['status'] == 'success' and r['anomalies'] == ['acc_collapse'], r['final']
+          print('custom adapter OK:', r['final'].get('best_val_acc'))
+          PY
+
+  docker:
+    name: docker build + run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t autolab:ci .
+      - name: Run CLI inside container
+        run: docker run --rm autolab:ci adapters

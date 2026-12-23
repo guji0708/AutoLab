@@ -1,0 +1,287 @@
+{
+  "skill_id": "skl_loss_explosion",
+  "name": "autolab_heal_loss_explosion",
+  "anomaly": "loss_explosion",
+  "label": "损失爆炸（发散）",
+  "trigger": "指标流命中规则 → 判定 loss_explosion",
+  "version": 24,
+  "provenance": [
+    {
+      "run_id": "run-20261109-091258-c6fefb",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261109-091258-9fed9f",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261203-091321-f9d25e",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261219-162944-6659ec",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-130852-bdef38",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-131813-b65147",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-135516-749e15",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-141257-f89a92",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-152422-112ab9",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-174140-3ab914",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-174937-c742ea",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-175154-c5e58c",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-180359-dc3e97",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-180439-af536b",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-180651-54230e",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-180810-03818d",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-184946-cc6598",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-185336-415264",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-190200-3c0beb",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261223-161622-500922",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261223-161729-3f172d",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261223-161852-e6f0d4",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261223-161923-a89f0a",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261223-163154-9d166c",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    }
+  ],
+  "stats": {
+    "observed_runs": 24,
+    "success_rate": 1.0
+  },
+  "swarm_skill": {
+    "name": "autolab-heal-loss_explosion",
+    "description": "AutoLab 处置 损失爆炸（发散） 的实战技能",
+    "when_to_use": "训练作业指标流出现 loss_explosion 征兆时",
+    "instructions": [
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 adjust",
+      "实战高频动作：优先执行 adjust",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 adjust",
+      "实战高频动作：优先执行 adjust",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 adjust",
+      "实战高频动作：优先执行 adjust",
+      "实战高频动作：优先执行 adjust",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 adjust",
+      "实战高频动作：优先执行 adjust",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 adjust",
+      "按处置手册配方回滚/调参/重启",
+      "处置后连续 2 epoch 观察确认恢复"
+    ]
+  },
+  "created_ts": "T+498385:12:58"
+}

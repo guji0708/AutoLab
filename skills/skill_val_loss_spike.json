@@ -1,0 +1,71 @@
+{
+  "skill_id": "skl_val_loss_spike",
+  "name": "autolab_heal_val_loss_spike",
+  "anomaly": "val_loss_spike",
+  "label": "验证损失突增（规则层未分类的未知异常）",
+  "trigger": "指标流命中规则 → 判定 val_loss_spike",
+  "version": 4,
+  "provenance": [
+    {
+      "run_id": "run-20261220-180508-8196b3",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-180537-fc510b",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-180659-47490b",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-180709-0f566c",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback"
+      ],
+      "best_val_acc": 0.9437
+    }
+  ],
+  "stats": {
+    "observed_runs": 4,
+    "success_rate": 1.0
+  },
+  "swarm_skill": {
+    "name": "autolab-heal-val_loss_spike",
+    "description": "AutoLab 处置 验证损失突增（规则层未分类的未知异常） 的实战技能",
+    "when_to_use": "训练作业指标流出现 val_loss_spike 征兆时",
+    "instructions": [
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "会诊处方（已固化，下次免 LLM）：rollback {'epoch': 19}",
+      "按处置手册配方回滚/调参/重启",
+      "处置后连续 2 epoch 观察确认恢复"
+    ]
+  },
+  "created_ts": "T+499378:05:11",
+  "learned_action": {
+    "kind": "rollback",
+    "params": {
+      "epoch": 19
+    }
+  },
+  "learned_rationale": "[LLM 会诊] val_loss 从 prev_min=0.3461 突增至 1.5434（ratio=4.46，R110 warn），属单点尖峰而非持续漂移；最近完好检查点 epoch=19 可用，且 rollback 能力就绪。按单一变量原则先回滚到 epoch=19 恢复稳定权重，再观察 ≥2 epoch 确认是否复发；若复发再考虑 adjust lr_factor=0.5 或 grad_clip，避免叠加猜测。"
+}

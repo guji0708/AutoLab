@@ -1,0 +1,288 @@
+{
+  "ts": "20261220-175752",
+  "rows": [
+    {
+      "file": "skill_acc_collapse.json",
+      "skill_id": "skl_acc_collapse",
+      "version": 4,
+      "version_round1": 2,
+      "observed_runs": 4,
+      "success_rate": 1.0,
+      "top_instruction": "实战高频动作：优先执行 rollback",
+      "top_instruction_round1": "实战高频动作：优先执行 rollback",
+      "instruction_promoted": false,
+      "provenance_tail": [
+        {
+          "run_id": "run-20261109-091258-5f4428",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "rollback"
+          ],
+          "best_val_acc": 0.9437
+        },
+        {
+          "run_id": "run-20261109-091258-13bd82",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "rollback"
+          ],
+          "best_val_acc": 0.9437
+        }
+      ]
+    },
+    {
+      "file": "skill_checkpoint_corrupt.json",
+      "skill_id": "skl_checkpoint_corrupt",
+      "version": 2,
+      "version_round1": 1,
+      "observed_runs": 2,
+      "success_rate": 1.0,
+      "top_instruction": "实战高频动作：优先执行 rollback",
+      "top_instruction_round1": "按处置手册配方回滚/调参/重启",
+      "instruction_promoted": true,
+      "provenance_tail": [
+        {
+          "run_id": "run-20261109-091258-c25a60",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "rollback"
+          ],
+          "best_val_acc": 0.9427
+        },
+        {
+          "run_id": "run-20261109-091258-7ce549",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "rollback"
+          ],
+          "best_val_acc": 0.9427
+        }
+      ]
+    },
+    {
+      "file": "skill_dataloader_stall.json",
+      "skill_id": "skl_dataloader_stall",
+      "version": 2,
+      "version_round1": 1,
+      "observed_runs": 2,
+      "success_rate": 1.0,
+      "top_instruction": "实战高频动作：优先执行 adjust",
+      "top_instruction_round1": "按处置手册配方回滚/调参/重启",
+      "instruction_promoted": true,
+      "provenance_tail": [
+        {
+          "run_id": "run-20261109-091258-a44800",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "adjust"
+          ],
+          "best_val_acc": 0.9446
+        },
+        {
+          "run_id": "run-20261109-091258-a847ad",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "adjust"
+          ],
+          "best_val_acc": 0.9446
+        }
+      ]
+    },
+    {
+      "file": "skill_loss_explosion.json",
+      "skill_id": "skl_loss_explosion",
+      "version": 12,
+      "version_round1": 1,
+      "observed_runs": 12,
+      "success_rate": 1.0,
+      "top_instruction": "实战高频动作：优先执行 adjust",
+      "top_instruction_round1": "按处置手册配方回滚/调参/重启",
+      "instruction_promoted": true,
+      "provenance_tail": [
+        {
+          "run_id": "run-20261220-174937-c742ea",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "rollback",
+            "adjust"
+          ],
+          "best_val_acc": 0.9437
+        },
+        {
+          "run_id": "run-20261220-175154-c5e58c",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "rollback",
+            "adjust"
+          ],
+          "best_val_acc": 0.9437
+        }
+      ]
+    },
+    {
+      "file": "skill_loss_nan.json",
+      "skill_id": "skl_loss_nan",
+      "version": 2,
+      "version_round1": 1,
+      "observed_runs": 2,
+      "success_rate": 1.0,
+      "top_instruction": "实战高频动作：优先执行 adjust",
+      "top_instruction_round1": "按处置手册配方回滚/调参/重启",
+      "instruction_promoted": true,
+      "provenance_tail": [
+        {
+          "run_id": "run-20261109-091258-f44286",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "rollback",
+            "adjust"
+          ],
+          "best_val_acc": 0.9408
+        },
+        {
+          "run_id": "run-20261109-091258-8ccad4",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "rollback",
+            "adjust"
+          ],
+          "best_val_acc": 0.9408
+        }
+      ]
+    },
+    {
+      "file": "skill_loss_plateau.json",
+      "skill_id": "skl_loss_plateau",
+      "version": 2,
+      "version_round1": 1,
+      "observed_runs": 2,
+      "success_rate": 1.0,
+      "top_instruction": "实战高频动作：优先执行 adjust",
+      "top_instruction_round1": "按处置手册配方回滚/调参/重启",
+      "instruction_promoted": true,
+      "provenance_tail": [
+        {
+          "run_id": "run-20261109-091258-0b8466",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "adjust"
+          ],
+          "best_val_acc": 0.9446
+        },
+        {
+          "run_id": "run-20261109-091258-1a6427",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "adjust"
+          ],
+          "best_val_acc": 0.9446
+        }
+      ]
+    },
+    {
+      "file": "skill_oom.json",
+      "skill_id": "skl_oom",
+      "version": 2,
+      "version_round1": 1,
+      "observed_runs": 2,
+      "success_rate": 1.0,
+      "top_instruction": "实战高频动作：优先执行 restart",
+      "top_instruction_round1": "按处置手册配方回滚/调参/重启",
+      "instruction_promoted": true,
+      "provenance_tail": [
+        {
+          "run_id": "run-20261109-091258-89ea58",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "restart"
+          ],
+          "best_val_acc": 0.9417
+        },
+        {
+          "run_id": "run-20261109-091258-ecd139",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "restart"
+          ],
+          "best_val_acc": 0.9417
+        }
+      ]
+    },
+    {
+      "file": "skill_overfitting.json",
+      "skill_id": "skl_overfitting",
+      "version": 2,
+      "version_round1": 1,
+      "observed_runs": 2,
+      "success_rate": 1.0,
+      "top_instruction": "实战高频动作：优先执行 adjust",
+      "top_instruction_round1": "按处置手册配方回滚/调参/重启",
+      "instruction_promoted": true,
+      "provenance_tail": [
+        {
+          "run_id": "run-20261109-091258-04568b",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "adjust"
+          ],
+          "best_val_acc": 0.9446
+        },
+        {
+          "run_id": "run-20261109-091258-bc657a",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "adjust"
+          ],
+          "best_val_acc": 0.9446
+        }
+      ]
+    },
+    {
+      "file": "skill_stream_silence.json",
+      "skill_id": "skl_stream_silence",
+      "version": 9,
+      "version_round1": 1,
+      "observed_runs": 9,
+      "success_rate": 1.0,
+      "top_instruction": "实战高频动作：优先执行 kill_resume",
+      "top_instruction_round1": "按处置手册配方回滚/调参/重启",
+      "instruction_promoted": true,
+      "provenance_tail": [
+        {
+          "run_id": "run-20261220-174937-0340dd",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "kill_resume"
+          ],
+          "best_val_acc": 0.9446
+        },
+        {
+          "run_id": "run-20261220-175154-4fc172",
+          "status": "success",
+          "heal_rounds": 1,
+          "actions": [
+            "kill_resume"
+          ],
+          "best_val_acc": 0.9446
+        }
+      ]
+    }
+  ]
+}

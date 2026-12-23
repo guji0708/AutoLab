@@ -1,0 +1,177 @@
+{
+  "spec": {
+    "run_id": "run-20261109-091220-5429e0",
+    "model": "resnet18",
+    "dataset": "cifar10",
+    "epochs": 2,
+    "target_metric": "val_acc",
+    "target_value": 0.94,
+    "budget_card_hours": 2.0,
+    "seed": 42,
+    "mode": "real",
+    "max_heal_rounds": 3,
+    "incidents": [],
+    "params": {
+      "lr": 0.1,
+      "batch_size": 128,
+      "weight_decay": 0.0005,
+      "grad_clip": null,
+      "amp": true,
+      "num_workers": 4
+    },
+    "note": ""
+  },
+  "final": {
+    "status": "completed",
+    "best_val_acc": 0.0,
+    "best_epoch": -1,
+    "epochs_done": 0,
+    "target": 0.94,
+    "target_met": false,
+    "card_hours": 0.0,
+    "device": "probe",
+    "dead_reason": "",
+    "heal_rounds": 2,
+    "anomalies_seen": [
+      "stream_silence"
+    ],
+    "attempts": {
+      "stream_silence": 3
+    },
+    "hitl_reason": "异常 stream_silence 已自动处置 3 次未解决"
+  },
+  "timeline": [
+    {
+      "ts": "T+00:00",
+      "kind": "info",
+      "epoch": -1,
+      "msg": "监督器接管 run-20261109-091220-5429e0 backend=real:probe"
+    },
+    {
+      "ts": "T+498385:12:20",
+      "kind": "info",
+      "epoch": -1,
+      "msg": "作业启动 mode=real run_dir=F:\\openJiuwen智能体创新大赛\\autolab\\runs\\run-20261109-091220-5429e0"
+    },
+    {
+      "ts": "T+00:04",
+      "kind": "diag",
+      "epoch": -1,
+      "msg": "[R203] stream_silence(critical) 心跳超时 → 强制杀掉并恢复作业"
+    },
+    {
+      "ts": "T+00:04",
+      "kind": "control",
+      "epoch": -1,
+      "msg": "自愈第 1 轮 · stream_silence · 尝试 1"
+    },
+    {
+      "ts": "T+00:04",
+      "kind": "action",
+      "epoch": -1,
+      "msg": "kill_resume  — 心跳超时：强制重启假死作业"
+    },
+    {
+      "ts": "T+00:04",
+      "kind": "diag",
+      "epoch": -1,
+      "msg": "[R203] stream_silence(critical) 心跳超时 → 强制杀掉并恢复作业"
+    },
+    {
+      "ts": "T+00:04",
+      "kind": "control",
+      "epoch": -1,
+      "msg": "自愈第 2 轮 · stream_silence · 尝试 2"
+    },
+    {
+      "ts": "T+00:04",
+      "kind": "action",
+      "epoch": -1,
+      "msg": "kill_resume  — 心跳超时：强制重启假死作业"
+    },
+    {
+      "ts": "T+00:04",
+      "kind": "diag",
+      "epoch": -1,
+      "msg": "[R203] stream_silence(critical) 心跳超时 → 强制杀掉并恢复作业"
+    },
+    {
+      "ts": "T+00:04",
+      "kind": "action",
+      "epoch": -1,
+      "msg": "HITL 升级：异常 stream_silence 已自动处置 3 次未解决"
+    },
+    {
+      "ts": "T+00:00",
+      "kind": "control",
+      "epoch": -1,
+      "msg": "收工 status=hitl_pending best=0.0 card=0.000h"
+    }
+  ],
+  "diagnoses": [
+    {
+      "ts": 4.0,
+      "rule_id": "R203",
+      "anomaly": "stream_silence",
+      "severity": "critical",
+      "evidence": {
+        "silent_polls": 4,
+        "threshold": 4
+      },
+      "recommendation": "心跳超时 → 强制杀掉并恢复作业"
+    },
+    {
+      "ts": 4.0,
+      "rule_id": "R203",
+      "anomaly": "stream_silence",
+      "severity": "critical",
+      "evidence": {
+        "silent_polls": 4,
+        "threshold": 4
+      },
+      "recommendation": "心跳超时 → 强制杀掉并恢复作业"
+    },
+    {
+      "ts": 4.0,
+      "rule_id": "R203",
+      "anomaly": "stream_silence",
+      "severity": "critical",
+      "evidence": {
+        "silent_polls": 4,
+        "threshold": 4
+      },
+      "recommendation": "心跳超时 → 强制杀掉并恢复作业"
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "0e347ce3",
+      "ts": 4.0,
+      "anomaly": "stream_silence",
+      "kind": "kill_resume",
+      "params": {},
+      "rationale": "心跳超时：强制重启假死作业",
+      "round": 1
+    },
+    {
+      "action_id": "93f6952d",
+      "ts": 4.0,
+      "anomaly": "stream_silence",
+      "kind": "kill_resume",
+      "params": {},
+      "rationale": "心跳超时：强制重启假死作业",
+      "round": 2
+    },
+    {
+      "action_id": "96481fc0",
+      "ts": 4.0,
+      "anomaly": "stream_silence",
+      "kind": "hitl",
+      "params": {
+        "question": "异常 stream_silence 已自动处置 3 次未解决"
+      },
+      "rationale": "超过自动处置上限，升级人类",
+      "round": 3
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "skill_id": "skl_loss_nan",
+  "name": "autolab_heal_loss_nan",
+  "anomaly": "loss_nan",
+  "label": "损失 NaN/Inf（数值溢出）",
+  "trigger": "指标流命中规则 → 判定 loss_nan",
+  "version": 4,
+  "provenance": [
+    {
+      "run_id": "run-20261109-091258-f44286",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9408
+    },
+    {
+      "run_id": "run-20261109-091258-8ccad4",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9408
+    },
+    {
+      "run_id": "run-20261220-180439-9c8590",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9408
+    },
+    {
+      "run_id": "run-20261223-161852-aa4e33",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9408
+    }
+  ],
+  "stats": {
+    "observed_runs": 4,
+    "success_rate": 1.0
+  },
+  "swarm_skill": {
+    "name": "autolab-heal-loss_nan",
+    "description": "AutoLab 处置 损失 NaN/Inf（数值溢出） 的实战技能",
+    "when_to_use": "训练作业指标流出现 loss_nan 征兆时",
+    "instructions": [
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 adjust",
+      "实战高频动作：优先执行 adjust",
+      "按处置手册配方回滚/调参/重启",
+      "处置后连续 2 epoch 观察确认恢复"
+    ]
+  },
+  "created_ts": "T+498385:12:58"
+}

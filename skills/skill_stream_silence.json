@@ -1,0 +1,223 @@
+{
+  "skill_id": "skl_stream_silence",
+  "name": "autolab_heal_stream_silence",
+  "anomaly": "stream_silence",
+  "label": "指标流静默（作业假死）",
+  "trigger": "指标流命中规则 → 判定 stream_silence",
+  "version": 20,
+  "provenance": [
+    {
+      "run_id": "run-20261109-091258-ef9d39",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261109-091258-bbaad6",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261219-162944-3f90d0",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261220-135516-9513c1",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261220-141257-26236e",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261220-152422-957994",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261220-174140-93c953",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261220-174937-0340dd",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261220-175154-4fc172",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261220-180359-3fb766",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261220-180439-b3e705",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261220-180651-546f44",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261220-184946-008522",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261220-185336-b01a79",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261220-190200-cac152",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261223-161623-be7ab4",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261223-161729-c7d475",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261223-161852-19b6ae",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261223-161923-6b4b4a",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261223-163154-ce1205",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    }
+  ],
+  "stats": {
+    "observed_runs": 20,
+    "success_rate": 1.0
+  },
+  "swarm_skill": {
+    "name": "autolab-heal-stream_silence",
+    "description": "AutoLab 处置 指标流静默（作业假死） 的实战技能",
+    "when_to_use": "训练作业指标流出现 stream_silence 征兆时",
+    "instructions": [
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "实战高频动作：优先执行 kill_resume",
+      "按处置手册配方回滚/调参/重启",
+      "处置后连续 2 epoch 观察确认恢复"
+    ]
+  },
+  "created_ts": "T+498385:12:58"
+}

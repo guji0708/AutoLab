@@ -1,0 +1,890 @@
+{
+  "spec": {
+    "run_id": "run-20261223-161852-29a079",
+    "model": "resnet18",
+    "dataset": "cifar10",
+    "epochs": 60,
+    "target_metric": "val_acc",
+    "target_value": 0.94,
+    "budget_card_hours": 2.0,
+    "seed": 42,
+    "mode": "sim",
+    "max_heal_rounds": 3,
+    "incidents": [
+      {
+        "type": "loss_plateau"
+      }
+    ],
+    "params": {
+      "lr": 0.1,
+      "batch_size": 128,
+      "weight_decay": 0.0005,
+      "grad_clip": null,
+      "amp": true,
+      "num_workers": 4
+    },
+    "note": ""
+  },
+  "row": {
+    "incident": "loss_plateau",
+    "label": "损失平台期（收敛停滞）",
+    "status": "success",
+    "best_val_acc": 0.9446,
+    "heal_rounds": 1,
+    "actions": [
+      [
+        "adjust",
+        "loss_plateau"
+      ]
+    ],
+    "anomalies_seen": [
+      "loss_plateau"
+    ],
+    "card_hours": 0.2472,
+    "wall_real_s": 0.0,
+    "wall_sim_min": 43.0
+  },
+  "final": {
+    "backend": "sim",
+    "status": "success",
+    "final_val_acc": 0.9446,
+    "best_val_acc": 0.9446,
+    "target_met": true,
+    "epochs_done": 43,
+    "card_hours": 0.2472,
+    "wall_sim_s": 2580.0,
+    "dead_reason": null,
+    "heal_rounds": 1,
+    "anomalies_seen": [
+      "loss_plateau"
+    ],
+    "attempts": {
+      "loss_plateau": 1
+    },
+    "hitl_reason": ""
+  },
+  "timeline": [
+    {
+      "ts": "T+00:00",
+      "kind": "info",
+      "epoch": -1,
+      "msg": "监督器接管 run-20261223-161852-29a079 backend=sim"
+    },
+    {
+      "ts": "T+00:00",
+      "kind": "info",
+      "epoch": 0,
+      "msg": "作业启动 mode=sim model=resnet18 dataset=cifar10 epochs=60 target=val_acc>=0.94"
+    },
+    {
+      "ts": "T+00:00",
+      "kind": "metric",
+      "epoch": 0,
+      "msg": "e0 loss=2.2971 acc=  —   lr=0.1 bt=118ms mem=3195M"
+    },
+    {
+      "ts": "T+00:48",
+      "kind": "metric",
+      "epoch": 0,
+      "msg": "e0 loss=1.8910 acc=0.1496 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+00:54",
+      "kind": "epoch_end",
+      "epoch": 0,
+      "msg": "epoch 0 完成，检查点已保存"
+    },
+    {
+      "ts": "T+01:00",
+      "kind": "metric",
+      "epoch": 1,
+      "msg": "e1 loss=2.1388 acc=  —   lr=0.1 bt=118ms mem=3196M"
+    },
+    {
+      "ts": "T+01:48",
+      "kind": "metric",
+      "epoch": 1,
+      "msg": "e1 loss=1.7205 acc=0.2270 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+01:54",
+      "kind": "epoch_end",
+      "epoch": 1,
+      "msg": "epoch 1 完成，检查点已保存"
+    },
+    {
+      "ts": "T+02:00",
+      "kind": "metric",
+      "epoch": 2,
+      "msg": "e2 loss=1.9705 acc=  —   lr=0.1 bt=118ms mem=3192M"
+    },
+    {
+      "ts": "T+02:48",
+      "kind": "metric",
+      "epoch": 2,
+      "msg": "e2 loss=1.5456 acc=0.3065 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+02:54",
+      "kind": "epoch_end",
+      "epoch": 2,
+      "msg": "epoch 2 完成，检查点已保存"
+    },
+    {
+      "ts": "T+03:00",
+      "kind": "metric",
+      "epoch": 3,
+      "msg": "e3 loss=1.8184 acc=  —   lr=0.1 bt=118ms mem=3207M"
+    },
+    {
+      "ts": "T+03:48",
+      "kind": "metric",
+      "epoch": 3,
+      "msg": "e3 loss=1.3869 acc=0.3787 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+03:54",
+      "kind": "epoch_end",
+      "epoch": 3,
+      "msg": "epoch 3 完成，检查点已保存"
+    },
+    {
+      "ts": "T+04:00",
+      "kind": "metric",
+      "epoch": 4,
+      "msg": "e4 loss=1.6934 acc=  —   lr=0.1 bt=118ms mem=3203M"
+    },
+    {
+      "ts": "T+04:48",
+      "kind": "metric",
+      "epoch": 4,
+      "msg": "e4 loss=1.2724 acc=0.4307 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+04:54",
+      "kind": "epoch_end",
+      "epoch": 4,
+      "msg": "epoch 4 完成，检查点已保存"
+    },
+    {
+      "ts": "T+05:00",
+      "kind": "metric",
+      "epoch": 5,
+      "msg": "e5 loss=1.5353 acc=  —   lr=0.1 bt=118ms mem=3207M"
+    },
+    {
+      "ts": "T+05:48",
+      "kind": "metric",
+      "epoch": 5,
+      "msg": "e5 loss=1.1367 acc=0.4924 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+05:54",
+      "kind": "epoch_end",
+      "epoch": 5,
+      "msg": "epoch 5 完成，检查点已保存"
+    },
+    {
+      "ts": "T+06:00",
+      "kind": "metric",
+      "epoch": 6,
+      "msg": "e6 loss=1.4419 acc=  —   lr=0.1 bt=118ms mem=3197M"
+    },
+    {
+      "ts": "T+06:48",
+      "kind": "metric",
+      "epoch": 6,
+      "msg": "e6 loss=1.0382 acc=0.5372 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+06:54",
+      "kind": "epoch_end",
+      "epoch": 6,
+      "msg": "epoch 6 完成，检查点已保存"
+    },
+    {
+      "ts": "T+07:00",
+      "kind": "metric",
+      "epoch": 7,
+      "msg": "e7 loss=1.3068 acc=  —   lr=0.1 bt=118ms mem=3191M"
+    },
+    {
+      "ts": "T+07:48",
+      "kind": "metric",
+      "epoch": 7,
+      "msg": "e7 loss=0.9441 acc=0.5799 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+07:54",
+      "kind": "epoch_end",
+      "epoch": 7,
+      "msg": "epoch 7 完成，检查点已保存"
+    },
+    {
+      "ts": "T+08:00",
+      "kind": "metric",
+      "epoch": 8,
+      "msg": "e8 loss=1.2567 acc=  —   lr=0.1 bt=118ms mem=3193M"
+    },
+    {
+      "ts": "T+08:48",
+      "kind": "metric",
+      "epoch": 8,
+      "msg": "e8 loss=0.8606 acc=0.6179 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+08:54",
+      "kind": "epoch_end",
+      "epoch": 8,
+      "msg": "epoch 8 完成，检查点已保存"
+    },
+    {
+      "ts": "T+09:00",
+      "kind": "metric",
+      "epoch": 9,
+      "msg": "e9 loss=1.1554 acc=  —   lr=0.1 bt=118ms mem=3224M"
+    },
+    {
+      "ts": "T+09:48",
+      "kind": "metric",
+      "epoch": 9,
+      "msg": "e9 loss=0.7979 acc=0.6464 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+09:54",
+      "kind": "epoch_end",
+      "epoch": 9,
+      "msg": "epoch 9 完成，检查点已保存"
+    },
+    {
+      "ts": "T+10:00",
+      "kind": "metric",
+      "epoch": 10,
+      "msg": "e10 loss=1.0803 acc=  —   lr=0.1 bt=118ms mem=3155M"
+    },
+    {
+      "ts": "T+10:48",
+      "kind": "metric",
+      "epoch": 10,
+      "msg": "e10 loss=0.7433 acc=0.6712 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+10:54",
+      "kind": "epoch_end",
+      "epoch": 10,
+      "msg": "epoch 10 完成，检查点已保存"
+    },
+    {
+      "ts": "T+11:00",
+      "kind": "metric",
+      "epoch": 11,
+      "msg": "e11 loss=0.9819 acc=  —   lr=0.1 bt=118ms mem=3172M"
+    },
+    {
+      "ts": "T+11:48",
+      "kind": "metric",
+      "epoch": 11,
+      "msg": "e11 loss=0.6518 acc=0.7128 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+11:54",
+      "kind": "epoch_end",
+      "epoch": 11,
+      "msg": "epoch 11 完成，检查点已保存"
+    },
+    {
+      "ts": "T+12:00",
+      "kind": "metric",
+      "epoch": 12,
+      "msg": "e12 loss=0.9386 acc=  —   lr=0.1 bt=118ms mem=3163M"
+    },
+    {
+      "ts": "T+12:48",
+      "kind": "metric",
+      "epoch": 12,
+      "msg": "e12 loss=0.5975 acc=0.7375 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+12:54",
+      "kind": "epoch_end",
+      "epoch": 12,
+      "msg": "epoch 12 完成，检查点已保存"
+    },
+    {
+      "ts": "T+13:00",
+      "kind": "metric",
+      "epoch": 13,
+      "msg": "e13 loss=0.8421 acc=  —   lr=0.1 bt=118ms mem=3197M"
+    },
+    {
+      "ts": "T+13:48",
+      "kind": "metric",
+      "epoch": 13,
+      "msg": "e13 loss=0.5588 acc=0.7551 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+13:54",
+      "kind": "epoch_end",
+      "epoch": 13,
+      "msg": "epoch 13 完成，检查点已保存"
+    },
+    {
+      "ts": "T+14:00",
+      "kind": "metric",
+      "epoch": 14,
+      "msg": "e14 loss=0.8064 acc=  —   lr=0.1 bt=118ms mem=3225M"
+    },
+    {
+      "ts": "T+14:48",
+      "kind": "metric",
+      "epoch": 14,
+      "msg": "e14 loss=0.5069 acc=0.7787 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+14:54",
+      "kind": "epoch_end",
+      "epoch": 14,
+      "msg": "epoch 14 完成，检查点已保存"
+    },
+    {
+      "ts": "T+15:00",
+      "kind": "metric",
+      "epoch": 15,
+      "msg": "e15 loss=0.7578 acc=  —   lr=0.1 bt=118ms mem=3220M"
+    },
+    {
+      "ts": "T+15:48",
+      "kind": "metric",
+      "epoch": 15,
+      "msg": "e15 loss=0.4691 acc=0.7959 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+15:54",
+      "kind": "epoch_end",
+      "epoch": 15,
+      "msg": "epoch 15 完成，检查点已保存"
+    },
+    {
+      "ts": "T+16:00",
+      "kind": "metric",
+      "epoch": 16,
+      "msg": "e16 loss=0.6893 acc=  —   lr=0.1 bt=118ms mem=3178M"
+    },
+    {
+      "ts": "T+16:48",
+      "kind": "metric",
+      "epoch": 16,
+      "msg": "e16 loss=0.4424 acc=0.8080 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+16:54",
+      "kind": "epoch_end",
+      "epoch": 16,
+      "msg": "epoch 16 完成，检查点已保存"
+    },
+    {
+      "ts": "T+17:00",
+      "kind": "metric",
+      "epoch": 17,
+      "msg": "e17 loss=0.6668 acc=  —   lr=0.1 bt=118ms mem=3192M"
+    },
+    {
+      "ts": "T+17:48",
+      "kind": "metric",
+      "epoch": 17,
+      "msg": "e17 loss=0.3863 acc=0.8335 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+17:54",
+      "kind": "epoch_end",
+      "epoch": 17,
+      "msg": "epoch 17 完成，检查点已保存"
+    },
+    {
+      "ts": "T+18:00",
+      "kind": "metric",
+      "epoch": 18,
+      "msg": "e18 loss=0.5992 acc=  —   lr=0.1 bt=118ms mem=3167M"
+    },
+    {
+      "ts": "T+18:48",
+      "kind": "metric",
+      "epoch": 18,
+      "msg": "e18 loss=0.3719 acc=0.8400 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+18:54",
+      "kind": "epoch_end",
+      "epoch": 18,
+      "msg": "epoch 18 完成，检查点已保存"
+    },
+    {
+      "ts": "T+19:00",
+      "kind": "metric",
+      "epoch": 19,
+      "msg": "e19 loss=0.6061 acc=  —   lr=0.1 bt=118ms mem=3215M"
+    },
+    {
+      "ts": "T+19:48",
+      "kind": "metric",
+      "epoch": 19,
+      "msg": "e19 loss=0.3461 acc=0.8518 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+19:54",
+      "kind": "epoch_end",
+      "epoch": 19,
+      "msg": "epoch 19 完成，检查点已保存"
+    },
+    {
+      "ts": "T+20:00",
+      "kind": "metric",
+      "epoch": 20,
+      "msg": "e20 loss=0.5713 acc=  —   lr=0.1 bt=118ms mem=3197M"
+    },
+    {
+      "ts": "T+20:48",
+      "kind": "metric",
+      "epoch": 20,
+      "msg": "e20 loss=0.3434 acc=0.8530 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+20:54",
+      "kind": "epoch_end",
+      "epoch": 20,
+      "msg": "epoch 20 完成，检查点已保存"
+    },
+    {
+      "ts": "T+21:00",
+      "kind": "metric",
+      "epoch": 21,
+      "msg": "e21 loss=0.5001 acc=  —   lr=0.1 bt=118ms mem=3229M"
+    },
+    {
+      "ts": "T+21:48",
+      "kind": "metric",
+      "epoch": 21,
+      "msg": "e21 loss=0.3233 acc=0.8621 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+21:54",
+      "kind": "epoch_end",
+      "epoch": 21,
+      "msg": "epoch 21 完成，检查点已保存"
+    },
+    {
+      "ts": "T+22:00",
+      "kind": "metric",
+      "epoch": 22,
+      "msg": "e22 loss=0.4820 acc=  —   lr=0.1 bt=118ms mem=3208M"
+    },
+    {
+      "ts": "T+22:48",
+      "kind": "metric",
+      "epoch": 22,
+      "msg": "e22 loss=0.2953 acc=0.8749 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+22:54",
+      "kind": "epoch_end",
+      "epoch": 22,
+      "msg": "epoch 22 完成，检查点已保存"
+    },
+    {
+      "ts": "T+23:00",
+      "kind": "metric",
+      "epoch": 23,
+      "msg": "e23 loss=0.4688 acc=  —   lr=0.1 bt=118ms mem=3217M"
+    },
+    {
+      "ts": "T+23:48",
+      "kind": "metric",
+      "epoch": 23,
+      "msg": "e23 loss=0.2558 acc=0.8928 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+23:54",
+      "kind": "epoch_end",
+      "epoch": 23,
+      "msg": "epoch 23 完成，检查点已保存"
+    },
+    {
+      "ts": "T+24:00",
+      "kind": "metric",
+      "epoch": 24,
+      "msg": "e24 loss=0.4420 acc=  —   lr=0.1 bt=118ms mem=3182M"
+    },
+    {
+      "ts": "T+24:48",
+      "kind": "metric",
+      "epoch": 24,
+      "msg": "e24 loss=0.2667 acc=0.8879 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+24:54",
+      "kind": "epoch_end",
+      "epoch": 24,
+      "msg": "epoch 24 完成，检查点已保存"
+    },
+    {
+      "ts": "T+25:00",
+      "kind": "metric",
+      "epoch": 25,
+      "msg": "e25 loss=0.3901 acc=  —   lr=0.1 bt=118ms mem=3229M"
+    },
+    {
+      "ts": "T+25:48",
+      "kind": "metric",
+      "epoch": 25,
+      "msg": "e25 loss=0.2537 acc=0.8938 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+25:54",
+      "kind": "epoch_end",
+      "epoch": 25,
+      "msg": "epoch 25 完成，检查点已保存"
+    },
+    {
+      "ts": "T+26:00",
+      "kind": "metric",
+      "epoch": 26,
+      "msg": "e26 loss=0.3845 acc=  —   lr=0.1 bt=118ms mem=3222M"
+    },
+    {
+      "ts": "T+26:48",
+      "kind": "metric",
+      "epoch": 26,
+      "msg": "e26 loss=0.2434 acc=0.8985 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+26:54",
+      "kind": "epoch_end",
+      "epoch": 26,
+      "msg": "epoch 26 完成，检查点已保存"
+    },
+    {
+      "ts": "T+27:00",
+      "kind": "metric",
+      "epoch": 27,
+      "msg": "e27 loss=0.3608 acc=  —   lr=0.1 bt=118ms mem=3145M"
+    },
+    {
+      "ts": "T+27:48",
+      "kind": "metric",
+      "epoch": 27,
+      "msg": "e27 loss=0.2361 acc=0.9018 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+27:54",
+      "kind": "epoch_end",
+      "epoch": 27,
+      "msg": "epoch 27 完成，检查点已保存"
+    },
+    {
+      "ts": "T+28:00",
+      "kind": "metric",
+      "epoch": 28,
+      "msg": "e28 loss=0.3376 acc=  —   lr=0.1 bt=118ms mem=3212M"
+    },
+    {
+      "ts": "T+28:48",
+      "kind": "metric",
+      "epoch": 28,
+      "msg": "e28 loss=0.2067 acc=0.9151 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+28:54",
+      "kind": "epoch_end",
+      "epoch": 28,
+      "msg": "epoch 28 完成，检查点已保存"
+    },
+    {
+      "ts": "T+29:00",
+      "kind": "metric",
+      "epoch": 29,
+      "msg": "e29 loss=0.3324 acc=  —   lr=0.1 bt=118ms mem=3208M"
+    },
+    {
+      "ts": "T+29:48",
+      "kind": "metric",
+      "epoch": 29,
+      "msg": "e29 loss=0.2073 acc=0.9149 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+29:54",
+      "kind": "epoch_end",
+      "epoch": 29,
+      "msg": "epoch 29 完成，检查点已保存"
+    },
+    {
+      "ts": "T+30:00",
+      "kind": "info",
+      "epoch": 30,
+      "msg": "[事故注入] 损失平台期（收敛停滞） @epoch 30"
+    },
+    {
+      "ts": "T+30:00",
+      "kind": "metric",
+      "epoch": 30,
+      "msg": "e30 loss=0.3396 acc=  —   lr=0.1 bt=118ms mem=3227M"
+    },
+    {
+      "ts": "T+30:48",
+      "kind": "metric",
+      "epoch": 30,
+      "msg": "e30 loss=0.1989 acc=0.9187 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+30:54",
+      "kind": "epoch_end",
+      "epoch": 30,
+      "msg": "epoch 30 完成，检查点已保存"
+    },
+    {
+      "ts": "T+31:00",
+      "kind": "metric",
+      "epoch": 31,
+      "msg": "e31 loss=0.2977 acc=  —   lr=0.1 bt=118ms mem=3227M"
+    },
+    {
+      "ts": "T+31:48",
+      "kind": "metric",
+      "epoch": 31,
+      "msg": "e31 loss=0.1912 acc=0.9222 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+31:54",
+      "kind": "epoch_end",
+      "epoch": 31,
+      "msg": "epoch 31 完成，检查点已保存"
+    },
+    {
+      "ts": "T+32:00",
+      "kind": "metric",
+      "epoch": 32,
+      "msg": "e32 loss=0.3424 acc=  —   lr=0.1 bt=118ms mem=3199M"
+    },
+    {
+      "ts": "T+32:48",
+      "kind": "metric",
+      "epoch": 32,
+      "msg": "e32 loss=0.1713 acc=0.9312 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+32:54",
+      "kind": "epoch_end",
+      "epoch": 32,
+      "msg": "epoch 32 完成，检查点已保存"
+    },
+    {
+      "ts": "T+33:00",
+      "kind": "metric",
+      "epoch": 33,
+      "msg": "e33 loss=0.3107 acc=  —   lr=0.1 bt=118ms mem=3248M"
+    },
+    {
+      "ts": "T+33:48",
+      "kind": "metric",
+      "epoch": 33,
+      "msg": "e33 loss=0.1821 acc=0.9263 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+33:54",
+      "kind": "epoch_end",
+      "epoch": 33,
+      "msg": "epoch 33 完成，检查点已保存"
+    },
+    {
+      "ts": "T+34:00",
+      "kind": "metric",
+      "epoch": 34,
+      "msg": "e34 loss=0.3076 acc=  —   lr=0.1 bt=118ms mem=3166M"
+    },
+    {
+      "ts": "T+34:00",
+      "kind": "diag",
+      "epoch": -1,
+      "msg": "[R104] loss_plateau(warn) 学习率热重启（×2）+ 恢复衰减"
+    },
+    {
+      "ts": "T+34:00",
+      "kind": "control",
+      "epoch": -1,
+      "msg": "自愈第 1 轮 · loss_plateau · 尝试 1"
+    },
+    {
+      "ts": "T+34:00",
+      "kind": "action",
+      "epoch": -1,
+      "msg": "adjust {'warm_restart': True, 'lr_factor': 2.0} — 学习率热重启×2，跳出平台期"
+    },
+    {
+      "ts": "T+34:48",
+      "kind": "metric",
+      "epoch": 34,
+      "msg": "e34 loss=0.1796 acc=0.9275 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+34:54",
+      "kind": "epoch_end",
+      "epoch": 34,
+      "msg": "epoch 34 完成，检查点已保存"
+    },
+    {
+      "ts": "T+35:00",
+      "kind": "control",
+      "epoch": 35,
+      "msg": "干预已应用 adjust {'warm_restart': True, 'lr_factor': 2.0}"
+    },
+    {
+      "ts": "T+35:00",
+      "kind": "metric",
+      "epoch": 35,
+      "msg": "e35 loss=0.2487 acc=  —   lr=0.2 bt=118ms mem=3224M"
+    },
+    {
+      "ts": "T+35:48",
+      "kind": "metric",
+      "epoch": 35,
+      "msg": "e35 loss=0.1678 acc=0.9328 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+35:54",
+      "kind": "epoch_end",
+      "epoch": 35,
+      "msg": "epoch 35 完成，检查点已保存"
+    },
+    {
+      "ts": "T+36:00",
+      "kind": "metric",
+      "epoch": 36,
+      "msg": "e36 loss=0.1662 acc=  —   lr=0.2 bt=118ms mem=3221M"
+    },
+    {
+      "ts": "T+36:48",
+      "kind": "metric",
+      "epoch": 36,
+      "msg": "e36 loss=0.1651 acc=0.9340 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+36:54",
+      "kind": "epoch_end",
+      "epoch": 36,
+      "msg": "epoch 36 完成，检查点已保存"
+    },
+    {
+      "ts": "T+37:00",
+      "kind": "metric",
+      "epoch": 37,
+      "msg": "e37 loss=0.1968 acc=  —   lr=0.2 bt=118ms mem=3181M"
+    },
+    {
+      "ts": "T+37:48",
+      "kind": "metric",
+      "epoch": 37,
+      "msg": "e37 loss=0.1666 acc=0.9334 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+37:54",
+      "kind": "epoch_end",
+      "epoch": 37,
+      "msg": "epoch 37 完成，检查点已保存"
+    },
+    {
+      "ts": "T+38:00",
+      "kind": "metric",
+      "epoch": 38,
+      "msg": "e38 loss=0.2369 acc=  —   lr=0.2 bt=118ms mem=3168M"
+    },
+    {
+      "ts": "T+38:48",
+      "kind": "metric",
+      "epoch": 38,
+      "msg": "e38 loss=0.1672 acc=0.9331 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+38:54",
+      "kind": "epoch_end",
+      "epoch": 38,
+      "msg": "epoch 38 完成，检查点已保存"
+    },
+    {
+      "ts": "T+39:00",
+      "kind": "metric",
+      "epoch": 39,
+      "msg": "e39 loss=0.2247 acc=  —   lr=0.2 bt=118ms mem=3187M"
+    },
+    {
+      "ts": "T+39:48",
+      "kind": "metric",
+      "epoch": 39,
+      "msg": "e39 loss=0.1638 acc=0.9346 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+39:54",
+      "kind": "epoch_end",
+      "epoch": 39,
+      "msg": "epoch 39 完成，检查点已保存"
+    },
+    {
+      "ts": "T+40:00",
+      "kind": "metric",
+      "epoch": 40,
+      "msg": "e40 loss=0.1950 acc=  —   lr=0.2 bt=118ms mem=3163M"
+    },
+    {
+      "ts": "T+40:48",
+      "kind": "metric",
+      "epoch": 40,
+      "msg": "e40 loss=0.1562 acc=0.9381 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+40:54",
+      "kind": "epoch_end",
+      "epoch": 40,
+      "msg": "epoch 40 完成，检查点已保存"
+    },
+    {
+      "ts": "T+41:00",
+      "kind": "metric",
+      "epoch": 41,
+      "msg": "e41 loss=0.1649 acc=  —   lr=0.2 bt=118ms mem=3227M"
+    },
+    {
+      "ts": "T+41:48",
+      "kind": "metric",
+      "epoch": 41,
+      "msg": "e41 loss=0.1559 acc=0.9382 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+41:54",
+      "kind": "epoch_end",
+      "epoch": 41,
+      "msg": "epoch 41 完成，检查点已保存"
+    },
+    {
+      "ts": "T+42:00",
+      "kind": "metric",
+      "epoch": 42,
+      "msg": "e42 loss=0.2311 acc=  —   lr=0.2 bt=118ms mem=3208M"
+    },
+    {
+      "ts": "T+42:48",
+      "kind": "metric",
+      "epoch": 42,
+      "msg": "e42 loss=0.1419 acc=0.9446 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+42:54",
+      "kind": "epoch_end",
+      "epoch": 42,
+      "msg": "epoch 42 完成，检查点已保存"
+    },
+    {
+      "ts": "T+43:00",
+      "kind": "control",
+      "epoch": -1,
+      "msg": "收工 status=success best=0.9446 card=0.247h"
+    }
+  ]
+}

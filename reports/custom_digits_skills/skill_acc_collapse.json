@@ -1,0 +1,33 @@
+{
+  "skill_id": "skl_acc_collapse",
+  "name": "autolab_heal_acc_collapse",
+  "anomaly": "acc_collapse",
+  "label": "验证精度骤降",
+  "trigger": "指标流命中规则 → 判定 acc_collapse",
+  "version": 1,
+  "provenance": [
+    {
+      "run_id": "run-20261223-161833-d24241",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback"
+      ],
+      "best_val_acc": 0.932
+    }
+  ],
+  "stats": {
+    "observed_runs": 1,
+    "success_rate": 1.0
+  },
+  "swarm_skill": {
+    "name": "autolab-heal-acc_collapse",
+    "description": "AutoLab 处置 验证精度骤降 的实战技能",
+    "when_to_use": "训练作业指标流出现 acc_collapse 征兆时",
+    "instructions": [
+      "按处置手册配方回滚/调参/重启",
+      "处置后连续 2 epoch 观察确认恢复"
+    ]
+  },
+  "created_ts": "T+499448:18:34"
+}

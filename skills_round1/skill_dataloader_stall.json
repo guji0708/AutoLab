@@ -1,0 +1,33 @@
+{
+  "skill_id": "skl_dataloader_stall",
+  "name": "autolab_heal_dataloader_stall",
+  "anomaly": "dataloader_stall",
+  "label": "数据管道停滞",
+  "trigger": "指标流命中规则 → 判定 dataloader_stall",
+  "version": 1,
+  "provenance": [
+    {
+      "run_id": "run-20261109-090853-807b69",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "adjust"
+      ],
+      "best_val_acc": 0.9446
+    }
+  ],
+  "stats": {
+    "observed_runs": 1,
+    "success_rate": 1.0
+  },
+  "swarm_skill": {
+    "name": "autolab-heal-dataloader_stall",
+    "description": "AutoLab 处置 数据管道停滞 的实战技能",
+    "when_to_use": "训练作业指标流出现 dataloader_stall 征兆时",
+    "instructions": [
+      "按处置手册配方回滚/调参/重启",
+      "处置后连续 2 epoch 观察确认恢复"
+    ]
+  },
+  "created_ts": "T+498385:08:53"
+}

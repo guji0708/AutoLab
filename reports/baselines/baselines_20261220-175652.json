@@ -1,0 +1,557 @@
+{
+  "ts": "20261220-175652",
+  "backend": "simulator",
+  "incidents": [
+    "loss_nan",
+    "loss_explosion",
+    "loss_plateau",
+    "overfitting",
+    "lr_oscillation",
+    "oom",
+    "dataloader_stall",
+    "checkpoint_corruption",
+    "stream_silence",
+    "acc_collapse"
+  ],
+  "summary": [
+    {
+      "strategy": "no_heal",
+      "label": "只监控不处置",
+      "success": 4,
+      "total": 10,
+      "success_rate": 0.4,
+      "mean_best_val_acc": 0.8991,
+      "total_card_hours": 2.228,
+      "avg_card_hours": 0.223
+    },
+    {
+      "strategy": "blind_restart",
+      "label": "盲目重启",
+      "success": 9,
+      "total": 10,
+      "success_rate": 0.9,
+      "mean_best_val_acc": 0.9392,
+      "total_card_hours": 2.503,
+      "avg_card_hours": 0.25
+    },
+    {
+      "strategy": "rollback_only",
+      "label": "只回滚不调参",
+      "success": 7,
+      "total": 10,
+      "success_rate": 0.7,
+      "mean_best_val_acc": 0.9191,
+      "total_card_hours": 2.167,
+      "avg_card_hours": 0.217
+    },
+    {
+      "strategy": "autolab",
+      "label": "AutoLab 完整策略",
+      "success": 10,
+      "total": 10,
+      "success_rate": 1.0,
+      "mean_best_val_acc": 0.9435,
+      "total_card_hours": 2.498,
+      "avg_card_hours": 0.25
+    }
+  ],
+  "rows": [
+    {
+      "strategy": "no_heal",
+      "incident": "loss_nan",
+      "status": "hitl_pending",
+      "success": false,
+      "best_val_acc": 0.862,
+      "heal_rounds": 2,
+      "card_hours": 0.125,
+      "actions": [
+        "noop",
+        "noop",
+        "hitl"
+      ]
+    },
+    {
+      "strategy": "no_heal",
+      "incident": "loss_explosion",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9446,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "noop"
+      ]
+    },
+    {
+      "strategy": "no_heal",
+      "incident": "loss_plateau",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9446,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "noop"
+      ]
+    },
+    {
+      "strategy": "no_heal",
+      "incident": "overfitting",
+      "status": "hitl_pending",
+      "success": false,
+      "best_val_acc": 0.9039,
+      "heal_rounds": 2,
+      "card_hours": 0.2083,
+      "actions": [
+        "noop",
+        "noop",
+        "hitl"
+      ]
+    },
+    {
+      "strategy": "no_heal",
+      "incident": "lr_oscillation",
+      "status": "failed",
+      "success": false,
+      "best_val_acc": 0.893,
+      "heal_rounds": 1,
+      "card_hours": 0.3417,
+      "actions": [
+        "noop"
+      ]
+    },
+    {
+      "strategy": "no_heal",
+      "incident": "oom",
+      "status": "failed",
+      "success": false,
+      "best_val_acc": 0.8644,
+      "heal_rounds": 1,
+      "card_hours": 0.125,
+      "actions": [
+        "noop"
+      ]
+    },
+    {
+      "strategy": "no_heal",
+      "incident": "dataloader_stall",
+      "status": "hitl_pending",
+      "success": false,
+      "best_val_acc": 0.7959,
+      "heal_rounds": 3,
+      "card_hours": 0.0972,
+      "actions": [
+        "noop",
+        "noop",
+        "noop",
+        "hitl"
+      ]
+    },
+    {
+      "strategy": "no_heal",
+      "incident": "checkpoint_corruption",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9446,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "noop"
+      ]
+    },
+    {
+      "strategy": "no_heal",
+      "incident": "stream_silence",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9446,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "noop"
+      ]
+    },
+    {
+      "strategy": "no_heal",
+      "incident": "acc_collapse",
+      "status": "failed",
+      "success": false,
+      "best_val_acc": 0.8938,
+      "heal_rounds": 2,
+      "card_hours": 0.3417,
+      "actions": [
+        "noop",
+        "noop"
+      ]
+    },
+    {
+      "strategy": "blind_restart",
+      "incident": "loss_nan",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9408,
+      "heal_rounds": 1,
+      "card_hours": 0.25,
+      "actions": [
+        "restart"
+      ]
+    },
+    {
+      "strategy": "blind_restart",
+      "incident": "loss_explosion",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2556,
+      "actions": [
+        "restart"
+      ]
+    },
+    {
+      "strategy": "blind_restart",
+      "incident": "loss_plateau",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2556,
+      "actions": [
+        "restart"
+      ]
+    },
+    {
+      "strategy": "blind_restart",
+      "incident": "overfitting",
+      "status": "hitl_pending",
+      "success": false,
+      "best_val_acc": 0.9039,
+      "heal_rounds": 2,
+      "card_hours": 0.225,
+      "actions": [
+        "restart",
+        "restart",
+        "hitl"
+      ]
+    },
+    {
+      "strategy": "blind_restart",
+      "incident": "lr_oscillation",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2556,
+      "actions": [
+        "restart"
+      ]
+    },
+    {
+      "strategy": "blind_restart",
+      "incident": "oom",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9417,
+      "heal_rounds": 1,
+      "card_hours": 0.2389,
+      "actions": [
+        "restart"
+      ]
+    },
+    {
+      "strategy": "blind_restart",
+      "incident": "dataloader_stall",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2556,
+      "actions": [
+        "restart"
+      ]
+    },
+    {
+      "strategy": "blind_restart",
+      "incident": "checkpoint_corruption",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2556,
+      "actions": [
+        "restart"
+      ]
+    },
+    {
+      "strategy": "blind_restart",
+      "incident": "stream_silence",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2556,
+      "actions": [
+        "restart"
+      ]
+    },
+    {
+      "strategy": "blind_restart",
+      "incident": "acc_collapse",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2556,
+      "actions": [
+        "restart"
+      ]
+    },
+    {
+      "strategy": "rollback_only",
+      "incident": "loss_nan",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9408,
+      "heal_rounds": 1,
+      "card_hours": 0.2417,
+      "actions": [
+        "rollback"
+      ]
+    },
+    {
+      "strategy": "rollback_only",
+      "incident": "loss_explosion",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "rollback"
+      ]
+    },
+    {
+      "strategy": "rollback_only",
+      "incident": "loss_plateau",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "rollback"
+      ]
+    },
+    {
+      "strategy": "rollback_only",
+      "incident": "overfitting",
+      "status": "hitl_pending",
+      "success": false,
+      "best_val_acc": 0.9039,
+      "heal_rounds": 2,
+      "card_hours": 0.2083,
+      "actions": [
+        "rollback",
+        "rollback",
+        "hitl"
+      ]
+    },
+    {
+      "strategy": "rollback_only",
+      "incident": "lr_oscillation",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "rollback"
+      ]
+    },
+    {
+      "strategy": "rollback_only",
+      "incident": "oom",
+      "status": "failed",
+      "success": false,
+      "best_val_acc": 0.8644,
+      "heal_rounds": 1,
+      "card_hours": 0.125,
+      "actions": [
+        "rollback"
+      ]
+    },
+    {
+      "strategy": "rollback_only",
+      "incident": "dataloader_stall",
+      "status": "hitl_pending",
+      "success": false,
+      "best_val_acc": 0.8192,
+      "heal_rounds": 3,
+      "card_hours": 0.1083,
+      "actions": [
+        "rollback",
+        "rollback",
+        "rollback",
+        "hitl"
+      ]
+    },
+    {
+      "strategy": "rollback_only",
+      "incident": "checkpoint_corruption",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "rollback"
+      ]
+    },
+    {
+      "strategy": "rollback_only",
+      "incident": "stream_silence",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "rollback"
+      ]
+    },
+    {
+      "strategy": "rollback_only",
+      "incident": "acc_collapse",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "rollback"
+      ]
+    },
+    {
+      "strategy": "autolab",
+      "incident": "loss_nan",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9408,
+      "heal_rounds": 1,
+      "card_hours": 0.2417,
+      "actions": [
+        "rollback",
+        "adjust"
+      ]
+    },
+    {
+      "strategy": "autolab",
+      "incident": "loss_explosion",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "rollback",
+        "adjust"
+      ]
+    },
+    {
+      "strategy": "autolab",
+      "incident": "loss_plateau",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9446,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "adjust"
+      ]
+    },
+    {
+      "strategy": "autolab",
+      "incident": "overfitting",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9446,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "adjust"
+      ]
+    },
+    {
+      "strategy": "autolab",
+      "incident": "lr_oscillation",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "rollback"
+      ]
+    },
+    {
+      "strategy": "autolab",
+      "incident": "oom",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9417,
+      "heal_rounds": 1,
+      "card_hours": 0.2758,
+      "actions": [
+        "restart"
+      ]
+    },
+    {
+      "strategy": "autolab",
+      "incident": "dataloader_stall",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9446,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "adjust"
+      ]
+    },
+    {
+      "strategy": "autolab",
+      "incident": "checkpoint_corruption",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9427,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "rollback"
+      ]
+    },
+    {
+      "strategy": "autolab",
+      "incident": "stream_silence",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9446,
+      "heal_rounds": 1,
+      "card_hours": 0.25,
+      "actions": [
+        "kill_resume"
+      ]
+    },
+    {
+      "strategy": "autolab",
+      "incident": "acc_collapse",
+      "status": "success",
+      "success": true,
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "card_hours": 0.2472,
+      "actions": [
+        "rollback"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "skill_id": "skl_oom",
+  "name": "autolab_heal_oom",
+  "anomaly": "oom",
+  "label": "显存/内存溢出",
+  "trigger": "指标流命中规则 → 判定 oom",
+  "version": 4,
+  "provenance": [
+    {
+      "run_id": "run-20261109-091258-89ea58",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "restart"
+      ],
+      "best_val_acc": 0.9417
+    },
+    {
+      "run_id": "run-20261109-091258-ecd139",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "restart"
+      ],
+      "best_val_acc": 0.9417
+    },
+    {
+      "run_id": "run-20261220-180439-c462fa",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "restart"
+      ],
+      "best_val_acc": 0.9417
+    },
+    {
+      "run_id": "run-20261223-161852-fc5fcc",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "restart"
+      ],
+      "best_val_acc": 0.9417
+    }
+  ],
+  "stats": {
+    "observed_runs": 4,
+    "success_rate": 1.0
+  },
+  "swarm_skill": {
+    "name": "autolab-heal-oom",
+    "description": "AutoLab 处置 显存/内存溢出 的实战技能",
+    "when_to_use": "训练作业指标流出现 oom 征兆时",
+    "instructions": [
+      "实战高频动作：优先执行 restart",
+      "实战高频动作：优先执行 restart",
+      "实战高频动作：优先执行 restart",
+      "按处置手册配方回滚/调参/重启",
+      "处置后连续 2 epoch 观察确认恢复"
+    ]
+  },
+  "created_ts": "T+498385:12:58"
+}

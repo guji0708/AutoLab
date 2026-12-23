@@ -1,0 +1,10 @@
+.venv
+.uvcache
+__pycache__
+*.pyc
+.pytest_cache
+.git
+runs
+logs
+pytest-cache-files-*
+tools

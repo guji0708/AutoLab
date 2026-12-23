@@ -1,0 +1,63 @@
+{
+  "skill_id": "skl_overfitting",
+  "name": "autolab_heal_overfitting",
+  "anomaly": "overfitting",
+  "label": "过拟合（val_loss 上升）",
+  "trigger": "指标流命中规则 → 判定 overfitting",
+  "version": 4,
+  "provenance": [
+    {
+      "run_id": "run-20261109-091258-04568b",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "adjust"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261109-091258-bc657a",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "adjust"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261220-180439-0a4c00",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "adjust"
+      ],
+      "best_val_acc": 0.9446
+    },
+    {
+      "run_id": "run-20261223-161852-a03142",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "adjust"
+      ],
+      "best_val_acc": 0.9446
+    }
+  ],
+  "stats": {
+    "observed_runs": 4,
+    "success_rate": 1.0
+  },
+  "swarm_skill": {
+    "name": "autolab-heal-overfitting",
+    "description": "AutoLab 处置 过拟合（val_loss 上升） 的实战技能",
+    "when_to_use": "训练作业指标流出现 overfitting 征兆时",
+    "instructions": [
+      "实战高频动作：优先执行 adjust",
+      "实战高频动作：优先执行 adjust",
+      "实战高频动作：优先执行 adjust",
+      "按处置手册配方回滚/调参/重启",
+      "处置后连续 2 epoch 观察确认恢复"
+    ]
+  },
+  "created_ts": "T+498385:12:58"
+}

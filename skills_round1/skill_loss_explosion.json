@@ -1,0 +1,34 @@
+{
+  "skill_id": "skl_loss_explosion",
+  "name": "autolab_heal_loss_explosion",
+  "anomaly": "loss_explosion",
+  "label": "损失爆炸（发散）",
+  "trigger": "指标流命中规则 → 判定 loss_explosion",
+  "version": 1,
+  "provenance": [
+    {
+      "run_id": "run-20261109-090853-6c94a7",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback",
+        "adjust"
+      ],
+      "best_val_acc": 0.9437
+    }
+  ],
+  "stats": {
+    "observed_runs": 1,
+    "success_rate": 1.0
+  },
+  "swarm_skill": {
+    "name": "autolab-heal-loss_explosion",
+    "description": "AutoLab 处置 损失爆炸（发散） 的实战技能",
+    "when_to_use": "训练作业指标流出现 loss_explosion 征兆时",
+    "instructions": [
+      "按处置手册配方回滚/调参/重启",
+      "处置后连续 2 epoch 观察确认恢复"
+    ]
+  },
+  "created_ts": "T+498385:08:53"
+}

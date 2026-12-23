@@ -1,0 +1,33 @@
+{
+  "skill_id": "skl_stream_silence",
+  "name": "autolab_heal_stream_silence",
+  "anomaly": "stream_silence",
+  "label": "指标流静默（作业假死）",
+  "trigger": "指标流命中规则 → 判定 stream_silence",
+  "version": 1,
+  "provenance": [
+    {
+      "run_id": "run-20261109-090853-727dd0",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "kill_resume"
+      ],
+      "best_val_acc": 0.9446
+    }
+  ],
+  "stats": {
+    "observed_runs": 1,
+    "success_rate": 1.0
+  },
+  "swarm_skill": {
+    "name": "autolab-heal-stream_silence",
+    "description": "AutoLab 处置 指标流静默（作业假死） 的实战技能",
+    "when_to_use": "训练作业指标流出现 stream_silence 征兆时",
+    "instructions": [
+      "按处置手册配方回滚/调参/重启",
+      "处置后连续 2 epoch 观察确认恢复"
+    ]
+  },
+  "created_ts": "T+498385:08:53"
+}

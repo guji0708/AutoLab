@@ -1,0 +1,143 @@
+{
+  "spec": {
+    "run_id": "run-20261220-110220-425c8f",
+    "model": "resnet18",
+    "dataset": "cifar10",
+    "epochs": 12,
+    "target_metric": "val_acc",
+    "target_value": 0.75,
+    "budget_card_hours": 2.0,
+    "seed": 42,
+    "mode": "real",
+    "max_heal_rounds": 0,
+    "incidents": [
+      {
+        "type": "lr_spike",
+        "at_epoch": 1
+      }
+    ],
+    "params": {
+      "lr": 0.1,
+      "batch_size": 128,
+      "weight_decay": 0.0005,
+      "grad_clip": null,
+      "amp": false,
+      "num_workers": 2
+    },
+    "note": ""
+  },
+  "final": {
+    "status": "completed",
+    "best_val_acc": 0.4166,
+    "best_epoch": 0,
+    "epochs_done": 2,
+    "target": 0.75,
+    "target_met": false,
+    "card_hours": 0.0042,
+    "device": "npu",
+    "dead_reason": "",
+    "heal_rounds": 0,
+    "anomalies_seen": [
+      "acc_collapse"
+    ],
+    "attempts": {
+      "acc_collapse": 1
+    },
+    "hitl_reason": "异常 acc_collapse：已达自愈轮数上限（max_heal_rounds=0），需人类决策"
+  },
+  "timeline": [
+    {
+      "ts": "T+00:00",
+      "kind": "info",
+      "epoch": -1,
+      "msg": "监督器接管 run-20261220-110220-425c8f backend=real"
+    },
+    {
+      "ts": "T+00:00",
+      "kind": "info",
+      "epoch": -1,
+      "msg": "作业启动 mode=real run_dir=/workspace/AutoLab/runs/run-20261220-110220-425c8f"
+    },
+    {
+      "ts": "T+00:00",
+      "kind": "info",
+      "epoch": -1,
+      "msg": "设备=npu torch=2.14.0+cpu"
+    },
+    {
+      "ts": "T+00:09",
+      "kind": "metric",
+      "epoch": 0,
+      "msg": "e0 loss=1.9162 acc=  —   lr=0.0982963 bt=22ms mem=739M"
+    },
+    {
+      "ts": "T+00:09",
+      "kind": "metric",
+      "epoch": 0,
+      "msg": "e0 loss=1.5504 acc=0.4166 lr=0.0982963 bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+00:09",
+      "kind": "info",
+      "epoch": 1,
+      "msg": "[事故注入] 学习率误配置（lr 被放大，导致精度骤降） @epoch 1：lr 0.1 → 2（×20）"
+    },
+    {
+      "ts": "T+00:17",
+      "kind": "metric",
+      "epoch": 1,
+      "msg": "e1 loss=1.9684 acc=  —   lr=1.89837 bt=21ms mem=739M"
+    },
+    {
+      "ts": "T+00:17",
+      "kind": "metric",
+      "epoch": 1,
+      "msg": "e1 loss=2.5585 acc=0.2262 lr=1.89837 bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+00:17",
+      "kind": "diag",
+      "epoch": -1,
+      "msg": "[R109] acc_collapse(critical) 回滚最近好检查点"
+    },
+    {
+      "ts": "T+00:17",
+      "kind": "action",
+      "epoch": -1,
+      "msg": "HITL 升级：异常 acc_collapse：已达自愈轮数上限（max_heal_rounds=0），需人类决策"
+    },
+    {
+      "ts": "T+00:17",
+      "kind": "control",
+      "epoch": -1,
+      "msg": "收工 status=hitl_pending best=0.4166 card=0.004h"
+    }
+  ],
+  "diagnoses": [
+    {
+      "ts": 17.304615259170532,
+      "rule_id": "R109",
+      "anomaly": "acc_collapse",
+      "severity": "critical",
+      "evidence": {
+        "prev_acc": 0.4166,
+        "acc": 0.2262,
+        "drop": 0.1904
+      },
+      "recommendation": "回滚最近好检查点"
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "1fa00dcd",
+      "ts": 17.304615259170532,
+      "anomaly": "acc_collapse",
+      "kind": "hitl",
+      "params": {
+        "question": "异常 acc_collapse：已达自愈轮数上限（max_heal_rounds=0），需人类决策"
+      },
+      "rationale": "超过自动处置上限，升级人类",
+      "round": 1
+    }
+  ]
+}

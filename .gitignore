@@ -1,0 +1,21 @@
+# 环境
+.venv/
+.uvcache/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# 运行产物（重物不入库；蒸馏出的报告/技能卡入库作为证据）
+runs/
+*.pt
+*.ckpt
+control.json
+
+pytest-cache-files-*
+runs/ptmp/
+runs/.ptmp/
+logs/
+tools/

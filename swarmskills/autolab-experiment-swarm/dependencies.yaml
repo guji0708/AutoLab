@@ -1,0 +1,14 @@
+skills: []
+tools:
+  - name: python-run
+    source: local
+    required: true
+    purpose: 运行 autolab 确定性核心（监督器/诊断引擎/蒸馏器）
+  - name: file-read
+    source: local
+    required: true
+    purpose: 读取技能卡、台账与实验报告
+  - name: file-write
+    source: local
+    required: true
+    purpose: 落盘 RunReport、技能卡与台账 JSONL

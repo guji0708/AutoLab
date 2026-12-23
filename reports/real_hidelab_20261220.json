@@ -1,0 +1,50 @@
+{
+  "type": "ascend_real_machine_probe",
+  "collected_at": "2026-12-20T16:35:00+08:00",
+  "operator": "顾吉（AutoLab 单人团队）",
+  "platform": "HiDevLab 在线开发（hidevlab.huawei.com）",
+  "environment": {
+    "name": "DevEnv_487881",
+    "compute": "昇腾 A3",
+    "image": "TorchNPU 2.14.0",
+    "spec": "1 NPU / 128G 内存 / 32 核 CPU / 300G 存储",
+    "mount": "/workspace",
+    "access": "WebIDE（code-server）内置终端"
+  },
+  "observations": {
+    "npu_smi": {
+      "tool_version": "npu-smi 26.2.rc1",
+      "device_index": 7,
+      "chip": "Ascend910",
+      "health": "OK",
+      "power_w": 177.5,
+      "temperature_c": 52,
+      "hbm_total_mb": 65536,
+      "aicore_util_percent": 0,
+      "running_processes": 0
+    },
+    "python": {
+      "torch": "2.14.0+cpu",
+      "torch_npu_device_count": 2,
+      "note": "device_count=2 为该 1 NPU 规格可见的 die 数，非 2 张卡"
+    },
+    "npu_tensor_op": {
+      "expr": "x = torch.randn(2048, 2048, device='npu'); print((x @ x).sum().item())",
+      "result": 164651.953125,
+      "elapsed_s": 0.0,
+      "warning": "[W1220 08:28:12.796996680 NPUCachingAllocator.cpp:168] The current CANN and SoC versions require processing for 32 padding size, with memory allocation.",
+      "conclusion": "张量在 NPU 上完成前向矩阵乘并回读标量，torch_npu 计算通路可用"
+    }
+  },
+  "screenshots": [
+    "submission/DEMO_提交包/02_Demo视频/assets/npu/npu_smi.jpg",
+    "submission/DEMO_提交包/02_Demo视频/assets/npu/npu_torch.jpg",
+    "submission/DEMO_提交包/02_Demo视频/assets/npu/npu_matmul.jpg"
+  ],
+  "not_done": [
+    "本次未把 autolab 仓库上传到实例，因此没有在真机执行 10 类事故靶场与 53 项测试；这两项在本地零依赖环境完成（reports/battery、tests）",
+    "CANN 精确版本号未读到：/usr/local/Ascend 与 /usr/local/Ascend/ascend-toolkit 均不可访问（镜像内路径不同），仅记录 npu-smi 26.2.rc1 与 torch_npu 2.14.0",
+    "未在真机跑完整 epoch 训练；仅做 NPU 张量乘验证"
+  ],
+  "card_hours_note": "本次开机约 20 分钟，1 NPU 规格，约 0.3 卡时；完成后已关机"
+}

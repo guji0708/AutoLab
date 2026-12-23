@@ -1,0 +1,370 @@
+{
+  "ts": "2026-12-23 16:18:34",
+  "goal": "用 MLP 在 digits8 上训到 92%，预算 0.5 卡时",
+  "backend": "digits_mlp",
+  "spec": {
+    "run_id": "run-20261223-161833-d24241",
+    "model": "mlp",
+    "dataset": "digits8",
+    "epochs": 14,
+    "target_metric": "val_acc",
+    "target_value": 0.92,
+    "budget_card_hours": 0.5,
+    "seed": 42,
+    "mode": "digits_mlp",
+    "max_heal_rounds": 3,
+    "incidents": [
+      {
+        "type": "lr_spike",
+        "at_epoch": 4
+      }
+    ],
+    "params": {
+      "lr": 0.5,
+      "batch_size": 32,
+      "weight_decay": 0.0005,
+      "grad_clip": null,
+      "amp": true,
+      "num_workers": 4
+    },
+    "note": "用 MLP 在 digits8 上训到 92%，预算 0.5 卡时"
+  },
+  "status": "success",
+  "final": {
+    "backend": "digits_mlp",
+    "status": "success",
+    "final_val_acc": 0.932,
+    "best_val_acc": 0.932,
+    "target_met": true,
+    "epochs_done": 12,
+    "card_hours": 0.0,
+    "wall_sim_s": 390.0,
+    "dead_reason": null,
+    "heal_rounds": 1,
+    "anomalies_seen": [
+      "acc_collapse"
+    ],
+    "attempts": {
+      "acc_collapse": 1
+    },
+    "hitl_reason": ""
+  },
+  "anomalies": [
+    "acc_collapse"
+  ],
+  "actions": [
+    {
+      "action_id": "4529db8f",
+      "ts": 144.0,
+      "anomaly": "acc_collapse",
+      "kind": "rollback",
+      "params": {
+        "epoch": 3
+      },
+      "rationale": "回滚到骤降前检查点，隔离污染状态",
+      "round": 1
+    }
+  ],
+  "diagnoses": [
+    {
+      "ts": 144.0,
+      "rule_id": "R109",
+      "anomaly": "acc_collapse",
+      "severity": "critical",
+      "evidence": {
+        "prev_acc": 0.856,
+        "acc": 0.1,
+        "drop": 0.756
+      },
+      "recommendation": "回滚最近好检查点"
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "T+00:00",
+      "kind": "info",
+      "epoch": -1,
+      "msg": "监督器接管 run-20261223-161833-d24241 backend=digits_mlp"
+    },
+    {
+      "ts": "T+00:00",
+      "kind": "info",
+      "epoch": 0,
+      "msg": "作业启动 mode=digits_mlp model=mlp dataset=digits8 epochs=14 target=val_acc>=0.92 lr=0.5 batch=32"
+    },
+    {
+      "ts": "T+00:00",
+      "kind": "metric",
+      "epoch": 0,
+      "msg": "e0 loss=1.7840 acc=  —   lr=0.5 bt=8ms mem=—M"
+    },
+    {
+      "ts": "T+00:24",
+      "kind": "metric",
+      "epoch": 0,
+      "msg": "e0 loss=1.2207 acc=0.6440 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+00:27",
+      "kind": "epoch_end",
+      "epoch": 0,
+      "msg": "epoch 0 完成，检查点已保存"
+    },
+    {
+      "ts": "T+00:30",
+      "kind": "metric",
+      "epoch": 1,
+      "msg": "e1 loss=0.8795 acc=  —   lr=0.5 bt=8ms mem=—M"
+    },
+    {
+      "ts": "T+00:54",
+      "kind": "metric",
+      "epoch": 1,
+      "msg": "e1 loss=0.7640 acc=0.8440 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+00:57",
+      "kind": "epoch_end",
+      "epoch": 1,
+      "msg": "epoch 1 完成，检查点已保存"
+    },
+    {
+      "ts": "T+01:00",
+      "kind": "metric",
+      "epoch": 2,
+      "msg": "e2 loss=0.5697 acc=  —   lr=0.5 bt=8ms mem=—M"
+    },
+    {
+      "ts": "T+01:24",
+      "kind": "metric",
+      "epoch": 2,
+      "msg": "e2 loss=0.6196 acc=0.8240 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+01:27",
+      "kind": "epoch_end",
+      "epoch": 2,
+      "msg": "epoch 2 完成，检查点已保存"
+    },
+    {
+      "ts": "T+01:30",
+      "kind": "metric",
+      "epoch": 3,
+      "msg": "e3 loss=0.4363 acc=  —   lr=0.5 bt=8ms mem=—M"
+    },
+    {
+      "ts": "T+01:54",
+      "kind": "metric",
+      "epoch": 3,
+      "msg": "e3 loss=0.5090 acc=0.8560 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+01:57",
+      "kind": "epoch_end",
+      "epoch": 3,
+      "msg": "epoch 3 完成，检查点已保存"
+    },
+    {
+      "ts": "T+02:00",
+      "kind": "info",
+      "epoch": 4,
+      "msg": "[事故注入] lr_spike @epoch 4: lr 0.5 → 7.5"
+    },
+    {
+      "ts": "T+02:00",
+      "kind": "metric",
+      "epoch": 4,
+      "msg": "e4 loss=17.6526 acc=  —   lr=7.5 bt=7ms mem=—M"
+    },
+    {
+      "ts": "T+02:24",
+      "kind": "metric",
+      "epoch": 4,
+      "msg": "e4 loss=24.8679 acc=0.1000 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+02:24",
+      "kind": "diag",
+      "epoch": -1,
+      "msg": "[R109] acc_collapse(critical) 回滚最近好检查点"
+    },
+    {
+      "ts": "T+02:24",
+      "kind": "control",
+      "epoch": -1,
+      "msg": "自愈第 1 轮 · acc_collapse · 尝试 1"
+    },
+    {
+      "ts": "T+02:24",
+      "kind": "action",
+      "epoch": -1,
+      "msg": "rollback {'epoch': 3} — 回滚到骤降前检查点，隔离污染状态"
+    },
+    {
+      "ts": "T+02:27",
+      "kind": "epoch_end",
+      "epoch": 4,
+      "msg": "epoch 4 完成，检查点已保存"
+    },
+    {
+      "ts": "T+02:30",
+      "kind": "control",
+      "epoch": 4,
+      "msg": "干预已应用 rollback {'epoch': 3}"
+    },
+    {
+      "ts": "T+02:30",
+      "kind": "metric",
+      "epoch": 4,
+      "msg": "e4 loss=0.3417 acc=  —   lr=0.5 bt=8ms mem=—M"
+    },
+    {
+      "ts": "T+02:54",
+      "kind": "metric",
+      "epoch": 4,
+      "msg": "e4 loss=0.4508 acc=0.8880 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+02:57",
+      "kind": "epoch_end",
+      "epoch": 4,
+      "msg": "epoch 4 完成，检查点已保存"
+    },
+    {
+      "ts": "T+03:00",
+      "kind": "metric",
+      "epoch": 5,
+      "msg": "e5 loss=0.2830 acc=  —   lr=0.5 bt=7ms mem=—M"
+    },
+    {
+      "ts": "T+03:24",
+      "kind": "metric",
+      "epoch": 5,
+      "msg": "e5 loss=0.4236 acc=0.8800 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+03:27",
+      "kind": "epoch_end",
+      "epoch": 5,
+      "msg": "epoch 5 完成，检查点已保存"
+    },
+    {
+      "ts": "T+03:30",
+      "kind": "metric",
+      "epoch": 6,
+      "msg": "e6 loss=0.2374 acc=  —   lr=0.5 bt=7ms mem=—M"
+    },
+    {
+      "ts": "T+03:54",
+      "kind": "metric",
+      "epoch": 6,
+      "msg": "e6 loss=0.3832 acc=0.9000 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+03:57",
+      "kind": "epoch_end",
+      "epoch": 6,
+      "msg": "epoch 6 完成，检查点已保存"
+    },
+    {
+      "ts": "T+04:00",
+      "kind": "metric",
+      "epoch": 7,
+      "msg": "e7 loss=0.2033 acc=  —   lr=0.5 bt=8ms mem=—M"
+    },
+    {
+      "ts": "T+04:24",
+      "kind": "metric",
+      "epoch": 7,
+      "msg": "e7 loss=0.3671 acc=0.8960 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+04:27",
+      "kind": "epoch_end",
+      "epoch": 7,
+      "msg": "epoch 7 完成，检查点已保存"
+    },
+    {
+      "ts": "T+04:30",
+      "kind": "metric",
+      "epoch": 8,
+      "msg": "e8 loss=0.1738 acc=  —   lr=0.5 bt=8ms mem=—M"
+    },
+    {
+      "ts": "T+04:54",
+      "kind": "metric",
+      "epoch": 8,
+      "msg": "e8 loss=0.3465 acc=0.9080 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+04:57",
+      "kind": "epoch_end",
+      "epoch": 8,
+      "msg": "epoch 8 完成，检查点已保存"
+    },
+    {
+      "ts": "T+05:00",
+      "kind": "metric",
+      "epoch": 9,
+      "msg": "e9 loss=0.1564 acc=  —   lr=0.5 bt=8ms mem=—M"
+    },
+    {
+      "ts": "T+05:24",
+      "kind": "metric",
+      "epoch": 9,
+      "msg": "e9 loss=0.3313 acc=0.9120 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+05:27",
+      "kind": "epoch_end",
+      "epoch": 9,
+      "msg": "epoch 9 完成，检查点已保存"
+    },
+    {
+      "ts": "T+05:30",
+      "kind": "metric",
+      "epoch": 10,
+      "msg": "e10 loss=0.1342 acc=  —   lr=0.5 bt=8ms mem=—M"
+    },
+    {
+      "ts": "T+05:54",
+      "kind": "metric",
+      "epoch": 10,
+      "msg": "e10 loss=0.3143 acc=0.9160 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+05:57",
+      "kind": "epoch_end",
+      "epoch": 10,
+      "msg": "epoch 10 完成，检查点已保存"
+    },
+    {
+      "ts": "T+06:00",
+      "kind": "metric",
+      "epoch": 11,
+      "msg": "e11 loss=0.1193 acc=  —   lr=0.5 bt=8ms mem=—M"
+    },
+    {
+      "ts": "T+06:24",
+      "kind": "metric",
+      "epoch": 11,
+      "msg": "e11 loss=0.2984 acc=0.9320 lr=— bt=—ms mem=—M"
+    },
+    {
+      "ts": "T+06:27",
+      "kind": "epoch_end",
+      "epoch": 11,
+      "msg": "epoch 11 完成，检查点已保存"
+    },
+    {
+      "ts": "T+06:30",
+      "kind": "control",
+      "epoch": -1,
+      "msg": "收工 status=success best=0.932 card=0.000h"
+    }
+  ],
+  "skills_touched": [
+    "autolab_heal_acc_collapse"
+  ],
+  "elapsed_s": 1.6
+}

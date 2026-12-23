@@ -1,0 +1,211 @@
+{
+  "ts": "2026-11-09 09:12:58",
+  "backend": "simulator",
+  "incident_count": 10,
+  "healed": 10,
+  "self_heal_rate": 1.0,
+  "promise": 0.8,
+  "promise_met": true,
+  "total_card_hours": 2.4979,
+  "ledger_remaining": 67.5021,
+  "rows": [
+    {
+      "incident": "loss_nan",
+      "label": "损失 NaN/Inf（数值溢出 / 梯度爆炸）",
+      "status": "success",
+      "best_val_acc": 0.9408,
+      "heal_rounds": 1,
+      "actions": [
+        [
+          "rollback",
+          "loss_nan"
+        ],
+        [
+          "adjust",
+          "loss_nan"
+        ]
+      ],
+      "anomalies_seen": [
+        "loss_nan"
+      ],
+      "card_hours": 0.2417,
+      "wall_real_s": 0.01,
+      "wall_sim_min": 42.0
+    },
+    {
+      "incident": "loss_explosion",
+      "label": "损失爆炸（学习率过高导致发散）",
+      "status": "success",
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "actions": [
+        [
+          "rollback",
+          "loss_explosion"
+        ],
+        [
+          "adjust",
+          "loss_explosion"
+        ]
+      ],
+      "anomalies_seen": [
+        "loss_explosion"
+      ],
+      "card_hours": 0.2472,
+      "wall_real_s": 0.0,
+      "wall_sim_min": 43.0
+    },
+    {
+      "incident": "loss_plateau",
+      "label": "损失平台期（收敛停滞）",
+      "status": "success",
+      "best_val_acc": 0.9446,
+      "heal_rounds": 1,
+      "actions": [
+        [
+          "adjust",
+          "loss_plateau"
+        ]
+      ],
+      "anomalies_seen": [
+        "loss_plateau"
+      ],
+      "card_hours": 0.2472,
+      "wall_real_s": 0.0,
+      "wall_sim_min": 43.0
+    },
+    {
+      "incident": "overfitting",
+      "label": "过拟合（val_loss 上升 / val_acc 停滞）",
+      "status": "success",
+      "best_val_acc": 0.9446,
+      "heal_rounds": 1,
+      "actions": [
+        [
+          "adjust",
+          "overfitting"
+        ]
+      ],
+      "anomalies_seen": [
+        "overfitting"
+      ],
+      "card_hours": 0.2472,
+      "wall_real_s": 0.0,
+      "wall_sim_min": 43.0
+    },
+    {
+      "incident": "lr_oscillation",
+      "label": "损失震荡（学习率过大）",
+      "status": "success",
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "actions": [
+        [
+          "rollback",
+          "acc_collapse"
+        ]
+      ],
+      "anomalies_seen": [
+        "acc_collapse"
+      ],
+      "card_hours": 0.2472,
+      "wall_real_s": 0.0,
+      "wall_sim_min": 43.0
+    },
+    {
+      "incident": "oom",
+      "label": "显存/内存溢出（OOM）",
+      "status": "success",
+      "best_val_acc": 0.9417,
+      "heal_rounds": 1,
+      "actions": [
+        [
+          "restart",
+          "oom"
+        ]
+      ],
+      "anomalies_seen": [
+        "oom"
+      ],
+      "card_hours": 0.2758,
+      "wall_real_s": 0.01,
+      "wall_sim_min": 40.0
+    },
+    {
+      "incident": "dataloader_stall",
+      "label": "数据管道停滞（IO 瓶颈）",
+      "status": "success",
+      "best_val_acc": 0.9446,
+      "heal_rounds": 1,
+      "actions": [
+        [
+          "adjust",
+          "dataloader_stall"
+        ]
+      ],
+      "anomalies_seen": [
+        "dataloader_stall"
+      ],
+      "card_hours": 0.2472,
+      "wall_real_s": 0.01,
+      "wall_sim_min": 43.0
+    },
+    {
+      "incident": "checkpoint_corruption",
+      "label": "检查点损坏",
+      "status": "success",
+      "best_val_acc": 0.9427,
+      "heal_rounds": 1,
+      "actions": [
+        [
+          "rollback",
+          "checkpoint_corrupt"
+        ]
+      ],
+      "anomalies_seen": [
+        "checkpoint_corrupt"
+      ],
+      "card_hours": 0.2472,
+      "wall_real_s": 0.0,
+      "wall_sim_min": 43.0
+    },
+    {
+      "incident": "stream_silence",
+      "label": "指标流静默（作业假死）",
+      "status": "success",
+      "best_val_acc": 0.9446,
+      "heal_rounds": 1,
+      "actions": [
+        [
+          "kill_resume",
+          "stream_silence"
+        ]
+      ],
+      "anomalies_seen": [
+        "stream_silence"
+      ],
+      "card_hours": 0.25,
+      "wall_real_s": 0.0,
+      "wall_sim_min": 47.0
+    },
+    {
+      "incident": "acc_collapse",
+      "label": "验证精度骤降（数据/标签异常）",
+      "status": "success",
+      "best_val_acc": 0.9437,
+      "heal_rounds": 1,
+      "actions": [
+        [
+          "rollback",
+          "acc_collapse"
+        ]
+      ],
+      "anomalies_seen": [
+        "acc_collapse"
+      ],
+      "card_hours": 0.2472,
+      "wall_real_s": 0.0,
+      "wall_sim_min": 43.0
+    }
+  ]
+}

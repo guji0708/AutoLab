@@ -1,0 +1,103 @@
+{
+  "skill_id": "skl_acc_collapse",
+  "name": "autolab_heal_acc_collapse",
+  "anomaly": "acc_collapse",
+  "label": "验证精度骤降",
+  "trigger": "指标流命中规则 → 判定 acc_collapse",
+  "version": 8,
+  "provenance": [
+    {
+      "run_id": "run-20261109-091258-19ec0c",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261109-091258-10907a",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261109-091258-5f4428",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261109-091258-13bd82",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-180439-2c6f08",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261220-180439-e2295b",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261223-161852-07bd81",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback"
+      ],
+      "best_val_acc": 0.9437
+    },
+    {
+      "run_id": "run-20261223-161852-c8e8b1",
+      "status": "success",
+      "heal_rounds": 1,
+      "actions": [
+        "rollback"
+      ],
+      "best_val_acc": 0.9437
+    }
+  ],
+  "stats": {
+    "observed_runs": 8,
+    "success_rate": 1.0
+  },
+  "swarm_skill": {
+    "name": "autolab-heal-acc_collapse",
+    "description": "AutoLab 处置 验证精度骤降 的实战技能",
+    "when_to_use": "训练作业指标流出现 acc_collapse 征兆时",
+    "instructions": [
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "实战高频动作：优先执行 rollback",
+      "按处置手册配方回滚/调参/重启",
+      "处置后连续 2 epoch 观察确认恢复"
+    ]
+  },
+  "created_ts": "T+498385:12:58"
+}
