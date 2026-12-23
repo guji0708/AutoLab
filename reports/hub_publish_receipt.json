@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-23",
+  "hub": "openJiuwen Agentic Hub",
+  "asset_id": "6437ec918e8c45469c49c163ed5d20a4",
+  "asset_url": "https://agentichub.openjiuwen.com/assets/6437ec918e8c45469c49c163ed5d20a4",
+  "name": "autolab-experiment-swarm",
+  "version": "1.0.0",
+  "asset_type": "plugin",
+  "plugin_type": "swarmskill",
+  "moderation_status": "PENDING",
+  "version_moderation_status": "PENDING",
+  "moderation_reject_reason": null,
+  "submitted_by": "guji0708 (GitHub OAuth)",
+  "upload_zip": "submission/hub_upload/autolab-experiment-swarm-1.0.0.zip",
+  "upload_sha256": "a4da0d30fc01b4644f6aeb4b1d96dbaa5e74b4dd29e78397f5e56fca5b3bc9b3",
+  "publish_api": "POST /api/v1/plugins (multipart, X-Checksum-SHA256, X-OAuth-Provider: github)",
+  "publish_response": {
+    "code": 200,
+    "message": "资产已提交，等待审核",
+    "data": {
+      "asset_id": "6437ec918e8c45469c49c163ed5d20a4",
+      "asset_type": "plugin",
+      "name": "autolab-experiment-swarm",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "published_at": "2026-12-23T08:46:05.794000+00:00",
+      "storage_url": "skills/179057232/6437ec918e8c45469c49c163ed5d20a4/1.0.0/autolab-experiment-swarm_1.0.0.zip",
+      "plugin_type": "swarmskill",
+      "publish_result": "pending_moderation"
+    }
+  },
+  "evidence": [
+    "submission/hub_upload/hub_profile_status.jpg",
+    "submission/hub_upload/hub_version_detail.json"
+  ]
+}

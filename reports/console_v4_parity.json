@@ -1,0 +1,753 @@
+{
+  "date": "2026-12-23",
+  "cases": 23,
+  "all_ok": true,
+  "tolerance": {
+    "loss_acc": 0.001,
+    "best_card": 0.0005
+  },
+  "rows": [
+    {
+      "id": "battery/loss_nan",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9408,
+        "epochs_done": 41,
+        "heal_rounds": 1,
+        "anomalies": [
+          "loss_nan"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9408,
+        "epochs_done": 41,
+        "heal_rounds": 1,
+        "anomalies": [
+          "loss_nan"
+        ]
+      }
+    },
+    {
+      "id": "battery/loss_explosion",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9437,
+        "epochs_done": 42,
+        "heal_rounds": 1,
+        "anomalies": [
+          "loss_explosion"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9437,
+        "epochs_done": 42,
+        "heal_rounds": 1,
+        "anomalies": [
+          "loss_explosion"
+        ]
+      }
+    },
+    {
+      "id": "battery/loss_plateau",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9446,
+        "epochs_done": 43,
+        "heal_rounds": 1,
+        "anomalies": [
+          "loss_plateau"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9446,
+        "epochs_done": 43,
+        "heal_rounds": 1,
+        "anomalies": [
+          "loss_plateau"
+        ]
+      }
+    },
+    {
+      "id": "battery/overfitting",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9446,
+        "epochs_done": 43,
+        "heal_rounds": 1,
+        "anomalies": [
+          "overfitting"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9446,
+        "epochs_done": 43,
+        "heal_rounds": 1,
+        "anomalies": [
+          "overfitting"
+        ]
+      }
+    },
+    {
+      "id": "battery/lr_oscillation",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9437,
+        "epochs_done": 42,
+        "heal_rounds": 1,
+        "anomalies": [
+          "acc_collapse"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9437,
+        "epochs_done": 42,
+        "heal_rounds": 1,
+        "anomalies": [
+          "acc_collapse"
+        ]
+      }
+    },
+    {
+      "id": "battery/oom",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9417,
+        "epochs_done": 39,
+        "heal_rounds": 1,
+        "anomalies": [
+          "oom"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9417,
+        "epochs_done": 39,
+        "heal_rounds": 1,
+        "anomalies": [
+          "oom"
+        ]
+      }
+    },
+    {
+      "id": "battery/dataloader_stall",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9446,
+        "epochs_done": 43,
+        "heal_rounds": 1,
+        "anomalies": [
+          "dataloader_stall"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9446,
+        "epochs_done": 43,
+        "heal_rounds": 1,
+        "anomalies": [
+          "dataloader_stall"
+        ]
+      }
+    },
+    {
+      "id": "battery/checkpoint_corruption",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9427,
+        "epochs_done": 41,
+        "heal_rounds": 1,
+        "anomalies": [
+          "checkpoint_corrupt"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9427,
+        "epochs_done": 41,
+        "heal_rounds": 1,
+        "anomalies": [
+          "checkpoint_corrupt"
+        ]
+      }
+    },
+    {
+      "id": "battery/stream_silence",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9446,
+        "epochs_done": 43,
+        "heal_rounds": 1,
+        "anomalies": [
+          "stream_silence"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9446,
+        "epochs_done": 43,
+        "heal_rounds": 1,
+        "anomalies": [
+          "stream_silence"
+        ]
+      }
+    },
+    {
+      "id": "battery/acc_collapse",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9437,
+        "epochs_done": 42,
+        "heal_rounds": 1,
+        "anomalies": [
+          "acc_collapse"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9437,
+        "epochs_done": 42,
+        "heal_rounds": 1,
+        "anomalies": [
+          "acc_collapse"
+        ]
+      }
+    },
+    {
+      "id": "noheal/loss_explosion",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "hitl_pending",
+        "best_val_acc": 0.9381,
+        "epochs_done": 41,
+        "heal_rounds": 0,
+        "anomalies": [
+          "loss_explosion",
+          "lr_oscillation"
+        ]
+      },
+      "js": {
+        "status": "hitl_pending",
+        "best_val_acc": 0.9381,
+        "epochs_done": 41,
+        "heal_rounds": 0,
+        "anomalies": [
+          "loss_explosion",
+          "lr_oscillation"
+        ]
+      }
+    },
+    {
+      "id": "unknown/val_loss_spike(learned)",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9437,
+        "epochs_done": 42,
+        "heal_rounds": 1,
+        "anomalies": [
+          "val_loss_spike"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9437,
+        "epochs_done": 42,
+        "heal_rounds": 1,
+        "anomalies": [
+          "val_loss_spike"
+        ]
+      }
+    },
+    {
+      "id": "seed/1-loss_explosion",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9426,
+        "epochs_done": 42,
+        "heal_rounds": 1,
+        "anomalies": [
+          "loss_explosion"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9426,
+        "epochs_done": 42,
+        "heal_rounds": 1,
+        "anomalies": [
+          "loss_explosion"
+        ]
+      }
+    },
+    {
+      "id": "seed/7-loss_explosion",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9404,
+        "epochs_done": 39,
+        "heal_rounds": 2,
+        "anomalies": [
+          "lr_oscillation",
+          "loss_plateau"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9404,
+        "epochs_done": 39,
+        "heal_rounds": 2,
+        "anomalies": [
+          "lr_oscillation",
+          "loss_plateau"
+        ]
+      }
+    },
+    {
+      "id": "seed/123-loss_explosion",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.942,
+        "epochs_done": 40,
+        "heal_rounds": 1,
+        "anomalies": [
+          "loss_explosion"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.942,
+        "epochs_done": 40,
+        "heal_rounds": 1,
+        "anomalies": [
+          "loss_explosion"
+        ]
+      }
+    },
+    {
+      "id": "seed/2026-loss_explosion",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9402,
+        "epochs_done": 42,
+        "heal_rounds": 2,
+        "anomalies": [
+          "loss_plateau",
+          "loss_explosion"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9402,
+        "epochs_done": 42,
+        "heal_rounds": 2,
+        "anomalies": [
+          "loss_plateau",
+          "loss_explosion"
+        ]
+      }
+    },
+    {
+      "id": "combo/lr_oscillation+oom",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9417,
+        "epochs_done": 39,
+        "heal_rounds": 2,
+        "anomalies": [
+          "acc_collapse",
+          "oom"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9417,
+        "epochs_done": 39,
+        "heal_rounds": 2,
+        "anomalies": [
+          "acc_collapse",
+          "oom"
+        ]
+      }
+    },
+    {
+      "id": "combo/overfitting+stream_silence",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9446,
+        "epochs_done": 43,
+        "heal_rounds": 2,
+        "anomalies": [
+          "overfitting",
+          "stream_silence"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9446,
+        "epochs_done": 43,
+        "heal_rounds": 2,
+        "anomalies": [
+          "overfitting",
+          "stream_silence"
+        ]
+      }
+    },
+    {
+      "id": "combo/loss_nan+acc_collapse",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9461,
+        "epochs_done": 44,
+        "heal_rounds": 2,
+        "anomalies": [
+          "loss_nan",
+          "acc_collapse"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9461,
+        "epochs_done": 44,
+        "heal_rounds": 2,
+        "anomalies": [
+          "loss_nan",
+          "acc_collapse"
+        ]
+      }
+    },
+    {
+      "id": "combo/loss_explosion+dataloader_stall",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9437,
+        "epochs_done": 42,
+        "heal_rounds": 2,
+        "anomalies": [
+          "dataloader_stall",
+          "loss_explosion"
+        ]
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9437,
+        "epochs_done": 42,
+        "heal_rounds": 2,
+        "anomalies": [
+          "dataloader_stall",
+          "loss_explosion"
+        ]
+      }
+    },
+    {
+      "id": "short/epochs40-target90-budget0.6",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "success",
+        "best_val_acc": 0.9018,
+        "epochs_done": 28,
+        "heal_rounds": 0,
+        "anomalies": []
+      },
+      "js": {
+        "status": "success",
+        "best_val_acc": 0.9018,
+        "epochs_done": 28,
+        "heal_rounds": 0,
+        "anomalies": []
+      }
+    },
+    {
+      "id": "budget/risk-hitl",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "hitl_pending",
+        "best_val_acc": 0.1496,
+        "epochs_done": 1,
+        "heal_rounds": 1,
+        "anomalies": [
+          "budget_risk"
+        ]
+      },
+      "js": {
+        "status": "hitl_pending",
+        "best_val_acc": 0.1496,
+        "epochs_done": 1,
+        "heal_rounds": 1,
+        "anomalies": [
+          "budget_risk"
+        ]
+      }
+    },
+    {
+      "id": "ledger/aborted",
+      "ok": true,
+      "issues": [],
+      "max_diff": {
+        "loss": 0.0,
+        "acc": 0.0,
+        "lr": 0.0,
+        "bt": 0.0,
+        "mem": 0.0,
+        "best": 0.0,
+        "card": 0.0
+      },
+      "py": {
+        "status": "aborted",
+        "best_val_acc": null,
+        "epochs_done": null,
+        "heal_rounds": 0,
+        "anomalies": []
+      },
+      "js": {
+        "status": "aborted",
+        "best_val_acc": null,
+        "epochs_done": null,
+        "heal_rounds": 0,
+        "anomalies": []
+      }
+    }
+  ]
+}

@@ -128,8 +128,9 @@ AgentBackend 接到 DeepSeek（OpenAI 兼容），用真实模型跑完整个流
   skill-keeper + HITL 审批节点）、95,985 tokens、611 s，**completed**；
 - 工作流返回值：`status=success`，`best_val_acc=0.9437`（目标 0.94），`heal_rounds=1`，
   `card_hours_used=0.247`，`skills_touched=["autolab-heal-loss_explosion"]`（蒸馏到 v25）；
-- 证据：`submission/qa/b6_swarmflow_excerpt.md`、`b6_evidence.json`、`b6_workflow_journal.jsonl`、
-  原始逐事件转录 `b6_swarmflow_transcript.jsonl`（官方包 `ecosystem/evidence/jiuwenswarm_session_swarmflow_20261223.json`）。
+- 证据：`reports/b6_swarmflow_evidence.json`（含 workflow journal 的 Agent 输出）、
+  `reports/b6_workflow_journal.jsonl`（原始 journal）；完整逐事件转录与官方包证据见提交材料
+  `ecosystem/evidence/jiuwenswarm_session_swarmflow_20261223.json`。
 
 （早前 `jiuwenswarm chat` 单轮会话也返回过 `AutoLab 联调通过。`，2026-12-20，deepseek-chat。）
 
@@ -181,9 +182,10 @@ no_heal 4/10、blind_restart 9/10（仅 overfitting 失败）、rollback_only 7/
   JS 内核（模拟器 + 13 条诊断规则 + 处置手册 + 卡时台账；自实现 CPython MT19937/gauss，同种子逐 epoch 同值）；
 - 评委任选事故（10 类可多选 + 未知异常 `val_loss_spike`）、种子、epochs、目标、预算、自愈轮数上限，
   或勾选「关闭自愈（`--no-heal` 对照）」，实时看 事故注入 → 规则诊断 → 处方 → 回滚/调参 → 达标；
-- 对拍：`submission/tools/verify_console_parity.py` 以 Python 引擎为金标准逐 epoch 比对 23 个场景
-  （10 类事故 + 4 个种子 + 4 组多事故组合 + `--no-heal` + `val_loss_spike` 会诊处方 + 预算 HITL +
-  台账拦截）：**23/23 通过，逐 epoch loss / acc / lr / 卡时最大偏差 = 0**；
+- 对拍：`python scripts/verify_console_parity.py .`（加载 `scripts/console_live_engine.js`，用 node 跑同一组用例）
+  以 Python 引擎为金标准逐 epoch 比对 23 个场景（10 类事故 + 4 个种子 + 4 组多事故组合 + `--no-heal` +
+  `val_loss_spike` 会诊处方 + 预算 HITL + 台账拦截）：**23/23 通过，逐 epoch loss / acc / lr / 卡时最大偏差 = 0**；
+  报告：`reports/console_v4_parity.json`；
 - 标准场景（单事故 + 种子 42 + 默认参数）页面自动显示「与 Python 引擎金标准逐 epoch 一致」徽标。
 
 ## 架构
