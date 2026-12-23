@@ -266,8 +266,24 @@ def _spec_from_goal(goal: str, args: dict) -> dict:
 
 # ---- Swarmflow 主流程 ------------------------------------------------
 
+def _normalize_args(args):
+    """swarmflow 工具的 args 是字符串参数；兼容 dict / JSON 字符串 / 纯目标句。"""
+    if args is None:
+        return {}
+    if isinstance(args, str):
+        text = args.strip()
+        if not text:
+            return {}
+        try:
+            loaded = json.loads(text)
+        except Exception:
+            return {"goal": text}
+        return dict(loaded) if isinstance(loaded, dict) else {"goal": text}
+    return dict(args)
+
+
 async def run(args: dict = None):
-    args = dict(args or {})
+    args = _normalize_args(args)
     _bootstrap()
 
     try:
@@ -522,6 +538,7 @@ async def run(args: dict = None):
 # ---- 离线演示入口 ----------------------------------------------------
 
 def _offline(args: dict) -> dict:
+    args = _normalize_args(args)
     _bootstrap()
     from autolab.core.types import ExperimentSpec
     backend = str(args.get("backend", "sim")).lower()

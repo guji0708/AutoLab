@@ -119,10 +119,19 @@ AgentBackend 接到 DeepSeek（OpenAI 兼容），用真实模型跑完整个流
 `run_engine_demo.py` 用固定 fixture 钉死 Agent 输出，用于零网络验证编排逻辑；
 `run_engine_live.py` 才是真模型路径，两者都真实执行确定性核心。
 
-### 3. JiuwenSwarm CLI 连通
+### 3. JiuwenSwarm 团队会话内实跑（2026-12-23）
 
-`jiuwenswarm chat` 一次会话返回 `AutoLab 联调通过。`（2026-12-20，deepseek-chat），
-证明本机 JiuwenSwarm 网关与模型配置可用。
+`jiuwenswarm chat --mode team` 开团队会话（`jiuwenswarm-start app` 起 AgentServer/WebChannel/Gateway，
+`enable_swarmflow: true`），Leader 调 `swarmflow` 工具执行 `autolab/swarm/pipeline.py`：
+
+- workflow `wf_59158f1a3229`（`autolab-experiment`）：4 个 Agent（chief-scientist / report-writer /
+  skill-keeper + HITL 审批节点）、95,985 tokens、611 s，**completed**；
+- 工作流返回值：`status=success`，`best_val_acc=0.9437`（目标 0.94），`heal_rounds=1`，
+  `card_hours_used=0.247`，`skills_touched=["autolab-heal-loss_explosion"]`（蒸馏到 v25）；
+- 证据：`submission/qa/b6_swarmflow_excerpt.md`、`b6_evidence.json`、`b6_workflow_journal.jsonl`、
+  原始逐事件转录 `b6_swarmflow_transcript.jsonl`（官方包 `ecosystem/evidence/jiuwenswarm_session_swarmflow_20261223.json`）。
+
+（早前 `jiuwenswarm chat` 单轮会话也返回过 `AutoLab 联调通过。`，2026-12-20，deepseek-chat。）
 
 ### 4. 未知异常 LLM 会诊 → 技能沉淀（2026-12-20）
 
@@ -165,6 +174,17 @@ no_heal 4/10、blind_restart 9/10（仅 overfitting 失败）、rollback_only 7/
   `--no-heal` 对照 hitl_pending 0.856（`reports/custom_digits_*.json`）；
 - CLI：`python -m autolab adapters` / `python -m autolab run --goal "..."`；
 - 测试 59 → 69 项（新增注册表 / 目标解析 / 能力校验 / 插件加载 / 自定义任务端到端 / CLI）。
+
+### 8. 在线控制台 v4：内置 JS 确定性核心（2026-12-23）
+
+- 在线体验 <https://guji0708.github.io/AutoLab/> 的「实时自愈实验室」页签内置与 Python 引擎逐行同构的
+  JS 内核（模拟器 + 13 条诊断规则 + 处置手册 + 卡时台账；自实现 CPython MT19937/gauss，同种子逐 epoch 同值）；
+- 评委任选事故（10 类可多选 + 未知异常 `val_loss_spike`）、种子、epochs、目标、预算、自愈轮数上限，
+  或勾选「关闭自愈（`--no-heal` 对照）」，实时看 事故注入 → 规则诊断 → 处方 → 回滚/调参 → 达标；
+- 对拍：`submission/tools/verify_console_parity.py` 以 Python 引擎为金标准逐 epoch 比对 23 个场景
+  （10 类事故 + 4 个种子 + 4 组多事故组合 + `--no-heal` + `val_loss_spike` 会诊处方 + 预算 HITL +
+  台账拦截）：**23/23 通过，逐 epoch loss / acc / lr / 卡时最大偏差 = 0**；
+- 标准场景（单事故 + 种子 42 + 默认参数）页面自动显示「与 Python 引擎金标准逐 epoch 一致」徽标。
 
 ## 架构
 
@@ -263,6 +283,7 @@ autolab/
 - [x] 昇腾实机：torch_npu 真机闭环——真实 CIFAR-10 训练 + 注入 + R109 自愈，best val_acc 0.8442
 - [x] 通用化：作业协议 + 适配器注册表 + 自定义任务示例（digits8 MLP）+ CLI `python -m autolab run`
 - [x] 开源工程化：GitHub Actions CI（pytest 69 + 靶场 10/10 + 基线断言 + 自定义适配器端到端）、GitHub Pages 在线控制台、Dockerfile
+- [x] 在线控制台 v4：内置 JS 确定性核心（与 Python 引擎 23/23 场景逐 epoch 零偏差对拍）
 - [ ] 渠道演示：飞书 HOTS——事故发生时你在睡觉，集群自己救
 
 ## 测试

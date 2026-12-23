@@ -8,29 +8,45 @@ description: |
   Use when 需要 PyTorch/torch_npu 训练实验无人值守执行并沉淀调参经验。
   Do NOT use for 不涉及模型训练的普通编码或文档任务。
 kind: swarm-skill
+tags:
+  - 科研
+  - 机器学习实验
+  - 自愈
+  - 昇腾
+  - openJiuwen
 roles:
   - id: chief-scientist
+    name: 首席科学家
     kind: ai_agent
+    description: 解析实验意图，产出可执行 ExperimentSpec 并守住卡时预算
     purpose: 解析实验意图，产出可执行 ExperimentSpec 并守住卡时预算
     skills: []
     tools: []
   - id: algorithm-engineer
+    name: 算法工程师
     kind: ai_agent
+    description: 生成 PyTorch+torch_npu 训练代码并沙箱干跑自检
     purpose: 生成 PyTorch+torch_npu 训练代码并沙箱干跑自检
     skills: []
     tools: []
   - id: experimenter
+    name: 实验员
     kind: ai_agent
+    description: 调度昇腾算力执行训练作业，卡时唯一守门人
     purpose: 调度昇腾算力执行训练作业，卡时唯一守门人
     skills: []
     tools: []
   - id: diagnostician
+    name: 诊断医生
     kind: ai_agent
+    description: 监控指标流，规则首诊加 LLM 会诊，开出处置处方
     purpose: 监控指标流，规则首诊加 LLM 会诊，开出处置处方
     skills: []
     tools: []
   - id: skill-keeper
+    name: 技能管家
     kind: ai_agent
+    description: 把实验轨迹蒸馏成可复用 Swarm Skill 并持续进化
     purpose: 把实验轨迹蒸馏成可复用 Swarm Skill 并持续进化
     skills: []
     tools: []
