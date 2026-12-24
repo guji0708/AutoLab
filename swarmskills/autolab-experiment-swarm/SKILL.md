@@ -1,10 +1,12 @@
 ---
 name: autolab-experiment-swarm
-version: 1.0.0
+version: 1.0.1
 author: AutoLab
 description: |
   自我进化的 AI 研究员集群：一句实验目标接力完成方案设计、代码生成、
   昇腾算力调度、事故自愈与经验蒸馏。
+  可整体作为 Swarm Skill 运行，也可只复用其中的确定性自愈内核（13 条规则 +
+  处置手册 + 预算台账 + 技能蒸馏），或通过 7 成员作业协议适配器接入自己的训练任务。
   Use when 需要 PyTorch/torch_npu 训练实验无人值守执行并沉淀调参经验。
   Do NOT use for 不涉及模型训练的普通编码或文档任务。
 kind: swarm-skill
@@ -95,3 +97,61 @@ roles:
 | [bind.md](bind.md) | 预算/token/轮次约束、行为边界、失败处理与降级 | 遇到限制、处理失败或需降级时 |
 | [roles/*.md](roles/) | 五个角色的身份、成功标准、边界、输出格式、Inline Persona | 分派每个队友前 |
 | [dependencies.yaml](dependencies.yaml) | 对 autolab 核心包与工具的依赖声明 | 启动时验证 |
+
+## 通用复用指南（把自愈闭环接到你自己的任务）
+
+这套技能不是只能跑 ResNet18 / CIFAR-10 的演示：五个角色（SOP 层）与确定性内核
+（`autolab` 包，Apache-2.0）解耦，可按三种粒度复用。
+
+### 方式 A · 整体当 Swarm Skill 用
+
+按本文件 `## Workflow` 七步执行即可；适合"给一句话目标，让集群无人值守跑完一次训练"。
+
+### 方式 B · 只复用确定性内核（嵌进已有训练流水线）
+
+`autolab` 里的以下组件均为纯 Python、无 LLM 依赖，可独立 import 后嵌进任何脚本：
+
+| 组件 | 模块 | 作用 |
+|---|---|---|
+| `DiagnosisEngine` | `autolab.diagnosis.rules` | 13 条规则诊断：R101–R110 训练异常（NaN/爆炸/发散/平台/震荡/过拟合/停滞/骤降/未知异常等）、R201–R204 资源与管道异常（OOM/数据管道停滞/指标流静默/检查点损坏）、R3xx 兜底 |
+| `Playbook` | `autolab.healing.playbook` | 处置手册：rollback / adjust_lr / restart / kill_resume / hitl…（最小伤害原则） |
+| `CardHourLedger` | `autolab.budget.ledger` | 预算台账：预授权 → 记账 → 投影超限拦截；JSONL 可审计 |
+| `SkillDistiller` | `autolab.skills.distiller` | 轨迹 → 版本化技能卡（stats 累计、文本梯度、provenance 可追溯） |
+| `HealingSupervisor` | `autolab.healing.supervisor` | 串起上面四者的监督器（可替换你自己的回调/存储） |
+
+LLM 只负责"出方案 / 写代码 / 疑难会诊"，挂了不影响确定性兜底（`--no-heal` 与
+LLM 失联降级均验证过）。
+
+### 方式 C · 接入自己的作业系统（换后端 / 换任务）
+
+- 作业协议 7 成员：`start / poll / apply / result / is_done / failed / capabilities`
+- 注册适配器：`--adapter path/to/your_adapter.py`，或环境变量 `AUTOLAB_ADAPTERS`（重复加载幂等）
+- 适配器需用 `register_job` 声明支持的 `models` / `datasets`；越界任务会被明确拒绝并提示接入方式，
+  不会静默替换你的模型或数据集
+- 最小可抄模板：仓库 `examples/digits_mlp_adapter.py`（纯标准库 8×8 数字 MLP）——
+  `--inject lr_spike:4` 下 R109 → rollback → 0.932 达标（`--no-heal` 对照 0.856 停在 hitl_pending）
+
+## 快速开始（3 条命令，约 1 分钟）
+
+```bash
+git clone https://github.com/guji0708/AutoLab.git && cd AutoLab
+python -m autolab adapters
+python -m autolab run --goal "用 ResNet18 在 CIFAR-10 上训到 90%，预算 1.5 小时" --inject loss_explosion:6 --save-report report.json
+```
+
+零安装体验：在线控制台 v4（浏览器内嵌与 Python 引擎逐 epoch 一致的确定性内核）
+<https://guji0708.github.io/AutoLab/>
+
+## 实战验证（可复核）
+
+- 10 类事故靶场 10/10 自愈；策略基线对照：no_heal 4/10、blind_restart 9/10、rollback_only 7/10
+- 昇腾 910 真机（TorchNPU 2.14.0）：注入 lr×20 → R109 → 回滚 → best val_acc 0.8442；`--no-heal` 对照 0.4166
+- 未知异常 LLM 会诊 → 处方固化进技能卡 → 第二次同异常免 LLM 调用
+- 真实 JiuwenSwarm 团队会话内运行完成（4 Agent / 95,985 tokens / 611 s / best 0.9437）
+- 69 项 pytest 全绿；JS/Python 双引擎 23 场景逐 epoch 偏差为 0
+
+## 链接与许可
+
+- 源码仓库（Apache-2.0）：<https://github.com/guji0708/AutoLab>
+- 在线控制台：<https://guji0708.github.io/AutoLab/>
+- 问题反馈：<https://github.com/guji0708/AutoLab/issues>
